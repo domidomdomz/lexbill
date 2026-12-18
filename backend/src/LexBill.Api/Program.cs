@@ -1,8 +1,19 @@
+using System.Text;
+using System.Threading.RateLimiting;
+using FluentValidation;
+using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
+using LexBill.Api.Features.Auth;
 using LexBill.Api.Features.Health;
 using LexBill.Api.Persistence;
+using LexBill.Api.Persistence.Entities;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,9 +23,91 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
+builder.Services.AddScoped<JwtTokenService>();
+
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentityCore<AppUser>(options =>
+    {
+        options.User.RequireUniqueEmail = true;
+        options.Password.RequiredLength = 8;
+        options.Password.RequireDigit = true;
+        options.Password.RequireLowercase = true;
+        options.Password.RequireUppercase = true;
+        options.Password.RequireNonAlphanumeric = false;
+    })
+    .AddEntityFrameworkStores<AppDbContext>();
+
+builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptions.SectionName));
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<IOptions<JwtOptions>>((options, jwtOptionsAccessor) =>
+    {
+        var jwtOptions = jwtOptionsAccessor.Value;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtOptions.Issuer,
+            ValidateAudience = true,
+            ValidAudience = jwtOptions.Audience,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SigningKey)),
+            ClockSkew = TimeSpan.FromSeconds(30),
+        };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                if (context.Request.Cookies.TryGetValue(JwtTokenService.AccessCookieName, out var token) &&
+                    !string.IsNullOrEmpty(token))
+                {
+                    context.Token = token;
+                }
+
+                return Task.CompletedTask;
+            },
+        };
+    });
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(AuthPolicies.AdminOnly, policy => policy.RequireRole(AuthPolicies.FirmAdmin))
+    .AddPolicy(AuthPolicies.BillingAccess, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Billing))
+    .AddPolicy(AuthPolicies.LegalOps, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Attorney))
+    .AddPolicy(AuthPolicies.ReportsAccess, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Billing, AuthPolicies.Attorney))
+    .AddPolicy(AuthPolicies.AnyMember, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Attorney, AuthPolicies.Billing, AuthPolicies.Staff));
+
+var authPermitLimit = builder.Configuration.GetValue("RateLimiting:AuthPermitLimit", 60);
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = async (context, ct) =>
+    {
+        var problem = Results.Problem(
+            title: "Too Many Requests",
+            detail: "Rate limit exceeded. Please try again shortly.",
+            statusCode: StatusCodes.Status429TooManyRequests,
+            extensions: new Dictionary<string, object?> { ["code"] = "rate_limit_exceeded" });
+        await problem.ExecuteAsync(context.HttpContext);
+    };
+
+    options.AddPolicy(AuthEndpoints.AuthRateLimitPolicy, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = authPermitLimit,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+            }));
+});
 
 var app = builder.Build();
 
@@ -25,7 +118,13 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseMiddleware<CsrfOriginMiddleware>();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapHealthEndpoints();
+app.MapAuthEndpoints();
 
 app.Run();
 
