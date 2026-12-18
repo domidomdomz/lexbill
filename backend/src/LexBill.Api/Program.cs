@@ -5,6 +5,7 @@ using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Features.Auth;
+using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
@@ -125,6 +126,7 @@ app.UseAuthorization();
 
 app.MapHealthEndpoints();
 app.MapAuthEndpoints();
+app.MapFirmSettingsEndpoints();
 
 app.Run();
 
