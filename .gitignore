@@ -1,2 +1,20 @@
-
+# Worktrees
 .worktrees/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+
+# Node / Angular
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.vercel/
+
+# Secrets & local uploads
+.env
+*.local
+uploads/

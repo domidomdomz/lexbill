@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lexbill}
+      POSTGRES_USER: ${POSTGRES_USER:-lexbill}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LexBill_Dev_2026}
+    ports:
+      - "5432:5432"
+    volumes:
+      - lexbill_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lexbill} -d ${POSTGRES_DB:-lexbill}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  lexbill_pgdata:
