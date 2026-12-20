@@ -8,6 +8,7 @@ using LexBill.Api.Features.Auth;
 using LexBill.Api.Features.Contacts;
 using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
+using LexBill.Api.Features.Leads;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -130,6 +131,7 @@ app.MapHealthEndpoints();
 app.MapAuthEndpoints();
 app.MapFirmSettingsEndpoints();
 app.MapContactEndpoints();
+app.MapLeadEndpoints();
 
 app.Run();
 

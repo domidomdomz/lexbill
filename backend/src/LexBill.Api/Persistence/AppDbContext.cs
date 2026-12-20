@@ -21,6 +21,8 @@ public sealed class AppDbContext(
     public DbSet<PracticeArea> PracticeAreas => Set<PracticeArea>();
     public DbSet<LeadStage> LeadStages => Set<LeadStage>();
     public DbSet<Contact> Contacts => Set<Contact>();
+    public DbSet<Lead> Leads => Set<Lead>();
+    public DbSet<ActivityNote> ActivityNotes => Set<ActivityNote>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
