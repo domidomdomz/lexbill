@@ -97,6 +97,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'payments',
+        loadComponent: () =>
+          import('./workspace/payments/payments.component').then((m) => m.PaymentsComponent),
+      },
+      {
         path: 'demo-outbox',
         loadComponent: () =>
           import('./workspace/demo-outbox/demo-outbox.component').then(

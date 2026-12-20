@@ -79,7 +79,14 @@ public static class ClientPortalEndpoints
             Phone: clientSnapshot?.Phone ?? invoice.ClientContact?.Phone,
             Address: clientSnapshot?.Address ?? invoice.ClientContact?.Address);
 
-        var amountPaid = invoice.Status == InvoiceStatus.Paid ? invoice.TotalAmount : 0m;
+        var activeAllocated = await db.PaymentAllocations
+            .IgnoreQueryFilters()
+            .Where(a => a.InvoiceId == invoice.Id && a.FirmId == invoice.FirmId && a.ReversedAt == null)
+            .SumAsync(a => (decimal?)a.Amount, ct) ?? 0m;
+
+        var amountPaid = activeAllocated > 0m
+            ? activeAllocated
+            : (invoice.Status == InvoiceStatus.Paid ? invoice.TotalAmount : 0m);
         var balanceDue = invoice.Status is InvoiceStatus.Paid or InvoiceStatus.Void
             ? 0m
             : Math.Max(0m, invoice.TotalAmount - amountPaid);

@@ -29,10 +29,14 @@ public static class VoidInvoice
             return DomainError.NotFound("invoice.not_found", "Invoice not found.").ToHttpResult();
         }
 
-        // Phase 5 adds PaymentAllocations; until then, Paid/PartiallyPaid statuses indicate active allocations.
-        var activeAllocatedAmount = invoice.Status is InvoiceStatus.Paid or InvoiceStatus.PartiallyPaid
-            ? (invoice.TotalAmount > 0m ? invoice.TotalAmount : 1m)
-            : 0m;
+        var activeAllocatedAmount = await db.PaymentAllocations
+            .Where(a => a.InvoiceId == invoice.Id && a.ReversedAt == null)
+            .SumAsync(a => (decimal?)a.Amount, ct) ?? 0m;
+
+        if (activeAllocatedAmount <= 0m && invoice.Status is InvoiceStatus.Paid or InvoiceStatus.PartiallyPaid)
+        {
+            activeAllocatedAmount = invoice.TotalAmount > 0m ? invoice.TotalAmount : 1m;
+        }
 
         var canVoid = InvoiceStatusCalculator.CanVoid(invoice.Status, activeAllocatedAmount);
         if (!canVoid.IsSuccess)
