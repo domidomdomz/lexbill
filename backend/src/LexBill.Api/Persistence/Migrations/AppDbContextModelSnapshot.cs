@@ -145,6 +145,51 @@ namespace LexBill.Api.Persistence.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.Attachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<Guid>("FirmId")
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("SizeBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("StorageKey")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid>("UploadedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FirmId");
+
+                    b.HasIndex("StorageKey")
+                        .IsUnique();
+
+                    b.HasIndex("UploadedByUserId");
+
+                    b.ToTable("attachments", (string)null);
+                });
+
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.Contact", b =>
                 {
                     b.Property<Guid>("Id")
@@ -205,6 +250,72 @@ namespace LexBill.Api.Persistence.Migrations
                     b.HasIndex("FirmId", "DisplayName");
 
                     b.ToTable("contacts", (string)null);
+                });
+
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.Expense", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("numeric(19,4)");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<DateOnly>("ExpenseDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("FirmId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("InvoiceLineId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsBillable")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("MatterId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ReceiptAttachmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FirmId");
+
+                    b.HasIndex("MatterId");
+
+                    b.HasIndex("ReceiptAttachmentId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("FirmId", "InvoiceLineId");
+
+                    b.HasIndex("FirmId", "MatterId", "ExpenseDate");
+
+                    b.HasIndex("FirmId", "UserId", "ExpenseDate");
+
+                    b.ToTable("expenses", (string)null);
                 });
 
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.Firm", b =>
@@ -867,6 +978,25 @@ namespace LexBill.Api.Persistence.Migrations
                     b.Navigation("Firm");
                 });
 
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.Attachment", b =>
+                {
+                    b.HasOne("LexBill.Api.Persistence.Entities.Firm", "Firm")
+                        .WithMany()
+                        .HasForeignKey("FirmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.AppUser", "UploadedByUser")
+                        .WithMany()
+                        .HasForeignKey("UploadedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Firm");
+
+                    b.Navigation("UploadedByUser");
+                });
+
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.Contact", b =>
                 {
                     b.HasOne("LexBill.Api.Persistence.Entities.Firm", "Firm")
@@ -876,6 +1006,40 @@ namespace LexBill.Api.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Firm");
+                });
+
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.Expense", b =>
+                {
+                    b.HasOne("LexBill.Api.Persistence.Entities.Firm", "Firm")
+                        .WithMany()
+                        .HasForeignKey("FirmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.Matter", "Matter")
+                        .WithMany()
+                        .HasForeignKey("MatterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.Attachment", "ReceiptAttachment")
+                        .WithMany()
+                        .HasForeignKey("ReceiptAttachmentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Firm");
+
+                    b.Navigation("Matter");
+
+                    b.Navigation("ReceiptAttachment");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.Lead", b =>

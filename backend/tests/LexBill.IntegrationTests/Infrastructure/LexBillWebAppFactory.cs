@@ -12,6 +12,8 @@ public sealed class LexBillWebAppFactory(string connectionString) : WebApplicati
     public const string TestOrigin = "http://localhost:4200";
     public const string TestSigningKey = "TEST_ONLY_JWT_SIGNING_KEY_MIN_32_CHARS_LONG_2026!";
 
+    private readonly string _storageRoot = Path.Combine(Path.GetTempPath(), "lexbill-tests", Guid.NewGuid().ToString("N"));
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
@@ -24,6 +26,8 @@ public sealed class LexBillWebAppFactory(string connectionString) : WebApplicati
                 ["Jwt:Audience"] = "lexbill-web-test",
                 ["Jwt:SigningKey"] = TestSigningKey,
                 ["Cors:AllowedOrigins:0"] = TestOrigin,
+                ["Storage:Provider"] = "Local",
+                ["Storage:LocalRootPath"] = _storageRoot,
             });
         });
     }

@@ -3,11 +3,14 @@ using System.Threading.RateLimiting;
 using FluentValidation;
 using LexBill.Api.Common.Audit;
 using LexBill.Api.Common.Auth;
+using LexBill.Api.Common.Storage;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
+using LexBill.Api.Features.Attachments;
 using LexBill.Api.Features.Auth;
 using LexBill.Api.Features.Conflicts;
 using LexBill.Api.Features.Contacts;
+using LexBill.Api.Features.Expenses;
 using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
 using LexBill.Api.Features.Leads;
@@ -33,6 +36,17 @@ builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
 builder.Services.AddScoped<IAuditWriter, LoggingAuditWriter>();
 builder.Services.AddScoped<JwtTokenService>();
+
+builder.Services.Configure<StorageOptions>(builder.Configuration.GetSection(StorageOptions.SectionName));
+var storageProvider = builder.Configuration.GetValue<string>("Storage:Provider") ?? "Local";
+if (string.Equals(storageProvider, "S3", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddSingleton<IFileStorage, S3FileStorage>();
+}
+else
+{
+    builder.Services.AddSingleton<IFileStorage, LocalDiskFileStorage>();
+}
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
@@ -142,6 +156,8 @@ app.MapConflictEndpoints();
 app.MapMatterEndpoints();
 app.MapRateEndpoints();
 app.MapTimeEntryEndpoints();
+app.MapAttachmentEndpoints();
+app.MapExpenseEndpoints();
 
 app.Run();
 
