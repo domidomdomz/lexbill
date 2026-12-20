@@ -25,6 +25,7 @@ public sealed class AppDbContext(
     public DbSet<ActivityNote> ActivityNotes => Set<ActivityNote>();
     public DbSet<Matter> Matters => Set<Matter>();
     public DbSet<MatterParty> MatterParties => Set<MatterParty>();
+    public DbSet<RateCard> RateCards => Set<RateCard>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

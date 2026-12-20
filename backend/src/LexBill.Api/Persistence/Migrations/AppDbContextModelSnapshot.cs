@@ -526,6 +526,54 @@ namespace LexBill.Api.Persistence.Migrations
                     b.ToTable("practice_areas", (string)null);
                 });
 
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.RateCard", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("FirmId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("HourlyRate")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("numeric(19,4)");
+
+                    b.Property<Guid?>("MatterId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FirmId");
+
+                    b.HasIndex("MatterId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("FirmId", "MatterId", "UserId", "EffectiveFrom");
+
+                    b.ToTable("rate_cards", (string)null);
+                });
+
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
@@ -863,6 +911,31 @@ namespace LexBill.Api.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Firm");
+                });
+
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.RateCard", b =>
+                {
+                    b.HasOne("LexBill.Api.Persistence.Entities.Firm", "Firm")
+                        .WithMany()
+                        .HasForeignKey("FirmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.Matter", "Matter")
+                        .WithMany()
+                        .HasForeignKey("MatterId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Firm");
+
+                    b.Navigation("Matter");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.RefreshToken", b =>

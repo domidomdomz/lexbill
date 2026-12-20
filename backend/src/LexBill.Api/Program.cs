@@ -12,6 +12,7 @@ using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
 using LexBill.Api.Features.Leads;
 using LexBill.Api.Features.Matters;
+using LexBill.Api.Features.Rates;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -138,6 +139,7 @@ app.MapContactEndpoints();
 app.MapLeadEndpoints();
 app.MapConflictEndpoints();
 app.MapMatterEndpoints();
+app.MapRateEndpoints();
 
 app.Run();
 
