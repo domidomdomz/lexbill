@@ -11,6 +11,11 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   { path: 'register', component: RegisterFirmComponent, canActivate: [guestGuard] },
   {
+    path: 'i/:token',
+    loadComponent: () =>
+      import('./portal/client-invoice.component').then((m) => m.ClientInvoiceComponent),
+  },
+  {
     path: 'app',
     component: WorkspaceShellComponent,
     canActivate: [authGuard],

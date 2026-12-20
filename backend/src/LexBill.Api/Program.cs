@@ -10,6 +10,7 @@ using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Features.Attachments;
 using LexBill.Api.Features.Auth;
+using LexBill.Api.Features.ClientPortal;
 using LexBill.Api.Features.Conflicts;
 using LexBill.Api.Features.Contacts;
 using LexBill.Api.Features.Demo;
@@ -142,6 +143,21 @@ builder.Services.AddRateLimiter(options =>
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0,
             }));
+
+    options.AddPolicy(ClientPortalEndpoints.PublicInvoiceRateLimitPolicy, httpContext =>
+    {
+        var permitLimit = httpContext.RequestServices
+            .GetRequiredService<IConfiguration>()
+            .GetValue("RateLimiting:PublicInvoicePermitLimit", 60);
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = permitLimit,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+            });
+    });
 });
 
 var app = builder.Build();
@@ -171,6 +187,7 @@ app.MapAttachmentEndpoints();
 app.MapExpenseEndpoints();
 app.MapInvoiceEndpoints();
 app.MapDemoOutboxEndpoints();
+app.MapClientPortalEndpoints();
 
 app.Run();
 
