@@ -117,6 +117,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'audit',
+        loadComponent: () =>
+          import('./workspace/audit/audit-log.component').then((m) => m.AuditLogComponent),
+      },
+      {
         path: 'settings',
         loadComponent: () =>
           import('./workspace/settings/firm-settings.component').then(

@@ -1,4 +1,5 @@
 using FluentValidation;
+using LexBill.Api.Common.Audit;
 using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Errors;
 using LexBill.Api.Common.Tenancy;
@@ -92,6 +93,7 @@ public static class FirmSettingsEndpoints
         ITenantContext tenantContext,
         AppDbContext db,
         IClock clock,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var validation = await validator.ValidateAsync(request, ct);
@@ -126,6 +128,24 @@ public static class FirmSettingsEndpoints
 
         await db.SaveChangesAsync(ct);
 
+        await audit.WriteAsync(
+            new AuditEvent(
+                "firm_settings.updated",
+                nameof(Firm),
+                firm.Id,
+                new
+                {
+                    firm.Name,
+                    firm.CurrencyCode,
+                    firm.TaxLabel,
+                    firm.TaxPercent,
+                    firm.TimeIncrementHours,
+                    firm.InvoicePrefix,
+                    firm.PaymentTermsDays,
+                    firm.AccentColorHex,
+                }),
+            ct);
+
         return Results.Ok(ToSettingsResponse(firm));
     }
 
@@ -148,6 +168,7 @@ public static class FirmSettingsEndpoints
         IValidator<UpsertPracticeAreaRequest> validator,
         AppDbContext db,
         IClock clock,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var validation = await validator.ValidateAsync(request, ct);
@@ -180,6 +201,14 @@ public static class FirmSettingsEndpoints
         db.PracticeAreas.Add(entity);
         await db.SaveChangesAsync(ct);
 
+        await audit.WriteAsync(
+            new AuditEvent(
+                "practice_area.created",
+                nameof(PracticeArea),
+                entity.Id,
+                new { entity.Name, entity.IsActive, entity.SortOrder }),
+            ct);
+
         var dto = new PracticeAreaDto(entity.Id, entity.Name, entity.IsActive, entity.SortOrder);
         return Results.Created($"/api/firm/practice-areas/{entity.Id}", dto);
     }
@@ -189,6 +218,7 @@ public static class FirmSettingsEndpoints
         UpsertPracticeAreaRequest request,
         IValidator<UpsertPracticeAreaRequest> validator,
         AppDbContext db,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var validation = await validator.ValidateAsync(request, ct);
@@ -221,12 +251,21 @@ public static class FirmSettingsEndpoints
 
         await db.SaveChangesAsync(ct);
 
+        await audit.WriteAsync(
+            new AuditEvent(
+                "practice_area.updated",
+                nameof(PracticeArea),
+                entity.Id,
+                new { entity.Name, entity.IsActive, entity.SortOrder }),
+            ct);
+
         return Results.Ok(new PracticeAreaDto(entity.Id, entity.Name, entity.IsActive, entity.SortOrder));
     }
 
     private static async Task<IResult> DeletePracticeAreaAsync(
         Guid id,
         AppDbContext db,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var entity = await db.PracticeAreas.SingleOrDefaultAsync(x => x.Id == id, ct);
@@ -235,8 +274,13 @@ public static class FirmSettingsEndpoints
             return DomainError.NotFound("practice_area.not_found", "Practice area not found.").ToHttpResult();
         }
 
+        var name = entity.Name;
         db.PracticeAreas.Remove(entity);
         await db.SaveChangesAsync(ct);
+
+        await audit.WriteAsync(
+            new AuditEvent("practice_area.deleted", nameof(PracticeArea), id, new { Name = name }),
+            ct);
 
         return Results.NoContent();
     }
@@ -260,6 +304,7 @@ public static class FirmSettingsEndpoints
         IValidator<UpsertLeadStageRequest> validator,
         AppDbContext db,
         IClock clock,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var validation = await validator.ValidateAsync(request, ct);
@@ -293,6 +338,14 @@ public static class FirmSettingsEndpoints
         db.LeadStages.Add(entity);
         await db.SaveChangesAsync(ct);
 
+        await audit.WriteAsync(
+            new AuditEvent(
+                "lead_stage.created",
+                nameof(LeadStage),
+                entity.Id,
+                new { entity.Name, entity.SortOrder, entity.IsWon, entity.IsLost }),
+            ct);
+
         var dto = new LeadStageDto(entity.Id, entity.Name, entity.SortOrder, entity.IsWon, entity.IsLost);
         return Results.Created($"/api/firm/lead-stages/{entity.Id}", dto);
     }
@@ -302,6 +355,7 @@ public static class FirmSettingsEndpoints
         UpsertLeadStageRequest request,
         IValidator<UpsertLeadStageRequest> validator,
         AppDbContext db,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var validation = await validator.ValidateAsync(request, ct);
@@ -335,12 +389,21 @@ public static class FirmSettingsEndpoints
 
         await db.SaveChangesAsync(ct);
 
+        await audit.WriteAsync(
+            new AuditEvent(
+                "lead_stage.updated",
+                nameof(LeadStage),
+                entity.Id,
+                new { entity.Name, entity.SortOrder, entity.IsWon, entity.IsLost }),
+            ct);
+
         return Results.Ok(new LeadStageDto(entity.Id, entity.Name, entity.SortOrder, entity.IsWon, entity.IsLost));
     }
 
     private static async Task<IResult> DeleteLeadStageAsync(
         Guid id,
         AppDbContext db,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var entity = await db.LeadStages.SingleOrDefaultAsync(x => x.Id == id, ct);
@@ -349,8 +412,13 @@ public static class FirmSettingsEndpoints
             return DomainError.NotFound("lead_stage.not_found", "Lead stage not found.").ToHttpResult();
         }
 
+        var name = entity.Name;
         db.LeadStages.Remove(entity);
         await db.SaveChangesAsync(ct);
+
+        await audit.WriteAsync(
+            new AuditEvent("lead_stage.deleted", nameof(LeadStage), id, new { Name = name }),
+            ct);
 
         return Results.NoContent();
     }
@@ -385,6 +453,7 @@ public static class FirmSettingsEndpoints
         AppDbContext db,
         UserManager<AppUser> userManager,
         IClock clock,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var firmId = tenantContext.RequireFirmId();
@@ -446,6 +515,14 @@ public static class FirmSettingsEndpoints
             return DomainError.Validation("Unable to create user account.", fieldErrors).ToHttpResult();
         }
 
+        await audit.WriteAsync(
+            new AuditEvent(
+                "firm_user.created",
+                nameof(AppUser),
+                user.Id,
+                new { user.FullName, user.Email, user.Role }),
+            ct);
+
         var dto = new FirmUserDto(
             user.Id,
             user.FullName,
@@ -462,6 +539,7 @@ public static class FirmSettingsEndpoints
         IValidator<UpdateFirmUserRequest> validator,
         ITenantContext tenantContext,
         AppDbContext db,
+        IAuditWriter audit,
         CancellationToken ct)
     {
         var firmId = tenantContext.RequireFirmId();
@@ -527,6 +605,14 @@ public static class FirmSettingsEndpoints
         }
 
         await db.SaveChangesAsync(ct);
+
+        await audit.WriteAsync(
+            new AuditEvent(
+                "firm_user.updated",
+                nameof(AppUser),
+                user.Id,
+                new { user.FullName, user.Role, user.IsActive }),
+            ct);
 
         return Results.Ok(new FirmUserDto(
             user.Id,

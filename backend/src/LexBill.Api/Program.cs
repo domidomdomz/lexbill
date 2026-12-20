@@ -10,6 +10,7 @@ using LexBill.Api.Common.Storage;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Features.Attachments;
+using LexBill.Api.Features.Audit;
 using LexBill.Api.Features.Auth;
 using LexBill.Api.Features.ClientPortal;
 using LexBill.Api.Features.Conflicts;
@@ -44,7 +45,7 @@ builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddSingleton<IInvoicePdfGenerator, QuestPdfInvoiceGenerator>();
 builder.Services.AddSingleton<IPaymentProvider, ManualPaymentProvider>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
-builder.Services.AddScoped<IAuditWriter, LoggingAuditWriter>();
+builder.Services.AddScoped<IAuditWriter, DbAuditWriter>();
 builder.Services.AddScoped<JwtTokenService>();
 
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
@@ -192,6 +193,7 @@ app.MapExpenseEndpoints();
 app.MapInvoiceEndpoints();
 app.MapPaymentEndpoints();
 app.MapReportEndpoints();
+app.MapAuditEndpoints();
 app.MapDemoOutboxEndpoints();
 app.MapClientPortalEndpoints();
 

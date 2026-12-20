@@ -247,6 +247,7 @@ public static class MatterEndpoints
         AppDbContext db,
         ITenantContext tenantContext,
         IClock clock,
+        IAuditWriter auditWriter,
         CancellationToken ct)
     {
         var validation = await validator.ValidateAsync(request, ct);
@@ -302,6 +303,20 @@ public static class MatterEndpoints
 
         await db.SaveChangesAsync(ct);
 
+        await auditWriter.WriteAsync(
+            new AuditEvent(
+                "matter.updated",
+                nameof(Matter),
+                entity.Id,
+                new
+                {
+                    entity.Code,
+                    entity.Title,
+                    Status = entity.Status.ToString(),
+                    BillingArrangement = entity.BillingArrangement.ToString(),
+                }),
+            ct);
+
         var dto = await LoadMatterDetailDtoAsync(db, entity.Id, ct);
         return Results.Ok(dto);
     }
@@ -309,6 +324,7 @@ public static class MatterEndpoints
     private static async Task<IResult> DeleteMatterAsync(
         Guid id,
         AppDbContext db,
+        IAuditWriter auditWriter,
         CancellationToken ct)
     {
         var entity = await db.Matters.SingleOrDefaultAsync(m => m.Id == id, ct);
@@ -317,8 +333,15 @@ public static class MatterEndpoints
             return DomainError.NotFound("matter.not_found", "Matter not found.").ToHttpResult();
         }
 
+        var code = entity.Code;
+        var title = entity.Title;
+
         db.Matters.Remove(entity);
         await db.SaveChangesAsync(ct);
+
+        await auditWriter.WriteAsync(
+            new AuditEvent("matter.deleted", nameof(Matter), id, new { Code = code, Title = title }),
+            ct);
 
         return Results.NoContent();
     }
