@@ -3,6 +3,7 @@ using System.Threading.RateLimiting;
 using FluentValidation;
 using LexBill.Api.Common.Audit;
 using LexBill.Api.Common.Auth;
+using LexBill.Api.Common.Email;
 using LexBill.Api.Common.Pdf;
 using LexBill.Api.Common.Storage;
 using LexBill.Api.Common.Tenancy;
@@ -11,6 +12,7 @@ using LexBill.Api.Features.Attachments;
 using LexBill.Api.Features.Auth;
 using LexBill.Api.Features.Conflicts;
 using LexBill.Api.Features.Contacts;
+using LexBill.Api.Features.Demo;
 using LexBill.Api.Features.Expenses;
 using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
@@ -39,6 +41,12 @@ builder.Services.AddSingleton<IInvoicePdfGenerator, QuestPdfInvoiceGenerator>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
 builder.Services.AddScoped<IAuditWriter, LoggingAuditWriter>();
 builder.Services.AddScoped<JwtTokenService>();
+
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
+builder.Services.AddHttpClient<ResendEmailSender>();
+builder.Services.AddScoped<SmtpEmailSender>();
+builder.Services.AddScoped<DemoOutboxEmailSender>();
+builder.Services.AddScoped<IEmailSender, RoutingEmailSender>();
 
 builder.Services.Configure<StorageOptions>(builder.Configuration.GetSection(StorageOptions.SectionName));
 var storageProvider = builder.Configuration.GetValue<string>("Storage:Provider") ?? "Local";
@@ -162,6 +170,7 @@ app.MapTimeEntryEndpoints();
 app.MapAttachmentEndpoints();
 app.MapExpenseEndpoints();
 app.MapInvoiceEndpoints();
+app.MapDemoOutboxEndpoints();
 
 app.Run();
 

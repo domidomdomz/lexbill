@@ -32,6 +32,7 @@ public sealed class AppDbContext(
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<InvoiceLine> InvoiceLines => Set<InvoiceLine>();
     public DbSet<InvoiceCounter> InvoiceCounters => Set<InvoiceCounter>();
+    public DbSet<DemoEmailMessage> DemoEmailMessages => Set<DemoEmailMessage>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

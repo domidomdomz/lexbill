@@ -42,6 +42,10 @@ public static class InvoiceEndpoints
             .WithName("FinalizeInvoice")
             .RequireAuthorization(AuthPolicies.BillingAccess);
 
+        group.MapPost("/{id:guid}/send", SendInvoice.HandleAsync)
+            .WithName("SendInvoice")
+            .RequireAuthorization(AuthPolicies.BillingAccess);
+
         group.MapPost("/{id:guid}/void", VoidInvoice.HandleAsync)
             .WithName("VoidInvoice")
             .RequireAuthorization(AuthPolicies.BillingAccess);
