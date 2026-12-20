@@ -104,6 +104,13 @@ import { TimerStateService } from '../time/timer-state.service';
           >
             Payments
           </a>
+          <a
+            routerLink="/app/reports"
+            routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Reports
+          </a>
           @if (auth.user()?.firm?.isDemo) {
             <a
               routerLink="/app/demo-outbox"
@@ -277,6 +284,13 @@ import { TimerStateService } from '../time/timer-state.service';
             class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
             Payments &amp; Allocations
+          </a>
+          <a
+            routerLink="/app/reports"
+            (click)="moreOpen.set(false)"
+            class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            Financial Reports
           </a>
           <a
             routerLink="/app/rates"

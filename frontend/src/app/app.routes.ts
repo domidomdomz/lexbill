@@ -3,7 +3,6 @@ import { authGuard, guestGuard } from './core/auth/auth.guard';
 import { HomeComponent } from './public/home.component';
 import { LoginComponent } from './workspace/auth/login.component';
 import { RegisterFirmComponent } from './workspace/auth/register-firm.component';
-import { WorkspaceSectionComponent } from './workspace/dashboard/workspace-section.component';
 import { WorkspaceShellComponent } from './workspace/layout/workspace-shell.component';
 
 export const routes: Routes = [
@@ -21,7 +20,16 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      { path: 'dashboard', component: WorkspaceSectionComponent, data: { title: 'Dashboard' } },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./workspace/dashboard/dashboard.component').then((m) => m.DashboardComponent),
+      },
+      {
+        path: 'reports',
+        loadComponent: () =>
+          import('./workspace/reports/reports.component').then((m) => m.ReportsComponent),
+      },
       {
         path: 'contacts',
         loadComponent: () =>

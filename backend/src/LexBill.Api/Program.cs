@@ -23,6 +23,7 @@ using LexBill.Api.Features.Leads;
 using LexBill.Api.Features.Matters;
 using LexBill.Api.Features.Payments;
 using LexBill.Api.Features.Rates;
+using LexBill.Api.Features.Reports;
 using LexBill.Api.Features.TimeEntries;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
@@ -190,6 +191,7 @@ app.MapAttachmentEndpoints();
 app.MapExpenseEndpoints();
 app.MapInvoiceEndpoints();
 app.MapPaymentEndpoints();
+app.MapReportEndpoints();
 app.MapDemoOutboxEndpoints();
 app.MapClientPortalEndpoints();
 
