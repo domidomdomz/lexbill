@@ -368,6 +368,131 @@ namespace LexBill.Api.Persistence.Migrations
                     b.ToTable("lead_stages", (string)null);
                 });
 
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.Matter", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("BillingArrangement")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("ClientContactId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly?>("ClosedDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<Guid>("FirmId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal?>("FlatFeeAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("numeric(19,4)");
+
+                    b.Property<DateOnly>("OpenedDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid?>("PracticeAreaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ResponsibleAttorneyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal?>("RetainerTarget")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("numeric(19,4)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientContactId");
+
+                    b.HasIndex("FirmId");
+
+                    b.HasIndex("PracticeAreaId");
+
+                    b.HasIndex("ResponsibleAttorneyId");
+
+                    b.HasIndex("FirmId", "Code")
+                        .IsUnique();
+
+                    b.ToTable("matters", (string)null);
+                });
+
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.MatterParty", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("FirmId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("MatterId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContactId");
+
+                    b.HasIndex("FirmId");
+
+                    b.HasIndex("MatterId");
+
+                    b.HasIndex("FirmId", "MatterId");
+
+                    b.HasIndex("FirmId", "Name");
+
+                    b.ToTable("matter_parties", (string)null);
+                });
+
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.PracticeArea", b =>
                 {
                     b.Property<Guid>("Id")
@@ -670,6 +795,65 @@ namespace LexBill.Api.Persistence.Migrations
                     b.Navigation("Firm");
                 });
 
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.Matter", b =>
+                {
+                    b.HasOne("LexBill.Api.Persistence.Entities.Contact", "ClientContact")
+                        .WithMany()
+                        .HasForeignKey("ClientContactId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.Firm", "Firm")
+                        .WithMany()
+                        .HasForeignKey("FirmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.PracticeArea", "PracticeArea")
+                        .WithMany()
+                        .HasForeignKey("PracticeAreaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.AppUser", "ResponsibleAttorney")
+                        .WithMany()
+                        .HasForeignKey("ResponsibleAttorneyId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ClientContact");
+
+                    b.Navigation("Firm");
+
+                    b.Navigation("PracticeArea");
+
+                    b.Navigation("ResponsibleAttorney");
+                });
+
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.MatterParty", b =>
+                {
+                    b.HasOne("LexBill.Api.Persistence.Entities.Contact", "Contact")
+                        .WithMany()
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.Firm", "Firm")
+                        .WithMany()
+                        .HasForeignKey("FirmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LexBill.Api.Persistence.Entities.Matter", "Matter")
+                        .WithMany("Parties")
+                        .HasForeignKey("MatterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Contact");
+
+                    b.Navigation("Firm");
+
+                    b.Navigation("Matter");
+                });
+
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.PracticeArea", b =>
                 {
                     b.HasOne("LexBill.Api.Persistence.Entities.Firm", "Firm")
@@ -763,6 +947,11 @@ namespace LexBill.Api.Persistence.Migrations
             modelBuilder.Entity("LexBill.Api.Persistence.Entities.Lead", b =>
                 {
                     b.Navigation("ActivityNotes");
+                });
+
+            modelBuilder.Entity("LexBill.Api.Persistence.Entities.Matter", b =>
+                {
+                    b.Navigation("Parties");
                 });
 #pragma warning restore 612, 618
         }

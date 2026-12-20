@@ -23,6 +23,8 @@ public sealed class AppDbContext(
     public DbSet<Contact> Contacts => Set<Contact>();
     public DbSet<Lead> Leads => Set<Lead>();
     public DbSet<ActivityNote> ActivityNotes => Set<ActivityNote>();
+    public DbSet<Matter> Matters => Set<Matter>();
+    public DbSet<MatterParty> MatterParties => Set<MatterParty>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

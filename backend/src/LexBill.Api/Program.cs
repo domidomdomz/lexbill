@@ -1,10 +1,12 @@
 using System.Text;
 using System.Threading.RateLimiting;
 using FluentValidation;
+using LexBill.Api.Common.Audit;
 using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Features.Auth;
+using LexBill.Api.Features.Conflicts;
 using LexBill.Api.Features.Contacts;
 using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
@@ -26,6 +28,7 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
+builder.Services.AddScoped<IAuditWriter, LoggingAuditWriter>();
 builder.Services.AddScoped<JwtTokenService>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
@@ -132,6 +135,7 @@ app.MapAuthEndpoints();
 app.MapFirmSettingsEndpoints();
 app.MapContactEndpoints();
 app.MapLeadEndpoints();
+app.MapConflictEndpoints();
 
 app.Run();
 
