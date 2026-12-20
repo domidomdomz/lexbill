@@ -3,6 +3,7 @@ using System.Threading.RateLimiting;
 using FluentValidation;
 using LexBill.Api.Common.Audit;
 using LexBill.Api.Common.Auth;
+using LexBill.Api.Common.Pdf;
 using LexBill.Api.Common.Storage;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
@@ -34,6 +35,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddSingleton<IInvoicePdfGenerator, QuestPdfInvoiceGenerator>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
 builder.Services.AddScoped<IAuditWriter, LoggingAuditWriter>();
 builder.Services.AddScoped<JwtTokenService>();

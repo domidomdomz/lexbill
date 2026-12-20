@@ -2,6 +2,7 @@ using FluentValidation;
 using LexBill.Api.Common.Audit;
 using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Errors;
+using LexBill.Api.Common.Storage;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Domain.Billing;
@@ -36,6 +37,18 @@ public static class InvoiceEndpoints
         group.MapDelete("/{id:guid}", DeleteDraftInvoiceAsync)
             .WithName("DeleteDraftInvoice")
             .RequireAuthorization(AuthPolicies.BillingAccess);
+
+        group.MapPost("/{id:guid}/finalize", FinalizeInvoice.HandleAsync)
+            .WithName("FinalizeInvoice")
+            .RequireAuthorization(AuthPolicies.BillingAccess);
+
+        group.MapPost("/{id:guid}/void", VoidInvoice.HandleAsync)
+            .WithName("VoidInvoice")
+            .RequireAuthorization(AuthPolicies.BillingAccess);
+
+        group.MapGet("/{id:guid}/pdf", DownloadInvoicePdfAsync)
+            .WithName("DownloadInvoicePdf")
+            .RequireAuthorization(AuthPolicies.AnyMember);
 
         return app;
     }
@@ -530,7 +543,37 @@ public static class InvoiceEndpoints
         return Results.NoContent();
     }
 
-    private static Task<Invoice?> LoadDetailEntityAsync(AppDbContext db, Guid id, CancellationToken ct) =>
+    private static async Task<IResult> DownloadInvoicePdfAsync(
+        Guid id,
+        AppDbContext db,
+        IFileStorage fileStorage,
+        CancellationToken ct)
+    {
+        var invoice = await db.Invoices
+            .AsNoTracking()
+            .Include(i => i.PdfAttachment)
+            .FirstOrDefaultAsync(i => i.Id == id, ct);
+
+        if (invoice is null)
+        {
+            return DomainError.NotFound("invoice.not_found", "Invoice not found.").ToHttpResult();
+        }
+
+        if (invoice.PdfAttachment is null)
+        {
+            return DomainError.NotFound("invoice.pdf_not_found", "Invoice PDF has not been generated.").ToHttpResult();
+        }
+
+        var stream = await fileStorage.OpenReadAsync(invoice.PdfAttachment.StorageKey, ct);
+        if (stream is null)
+        {
+            return DomainError.NotFound("invoice.pdf_not_found", "Invoice PDF file is missing from storage.").ToHttpResult();
+        }
+
+        return Results.File(stream, "application/pdf", invoice.PdfAttachment.FileName);
+    }
+
+    internal static Task<Invoice?> LoadDetailEntityAsync(AppDbContext db, Guid id, CancellationToken ct) =>
         db.Invoices
             .AsNoTracking()
             .Include(i => i.Matter)
@@ -558,7 +601,7 @@ public static class InvoiceEndpoints
         i.CreatedAt,
         i.UpdatedAt);
 
-    private static InvoiceDetailDto ToDetailDto(Invoice i) => new(
+    internal static InvoiceDetailDto ToDetailDto(Invoice i) => new(
         i.Id,
         i.InvoiceNumber,
         i.Status.ToString(),
