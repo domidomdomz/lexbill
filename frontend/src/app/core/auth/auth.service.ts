@@ -45,6 +45,14 @@ export class AuthService {
   readonly initialized = this.initializedSignal.asReadonly();
   readonly isAuthenticated = computed(() => this.userSignal() !== null);
   readonly isAdmin = computed(() => this.userSignal()?.role === 'FirmAdmin');
+  readonly canWriteContacts = computed(() => {
+    const role = this.userSignal()?.role;
+    return role === 'FirmAdmin' || role === 'Attorney' || role === 'Staff';
+  });
+  readonly canManageLegalOps = computed(() => {
+    const role = this.userSignal()?.role;
+    return role === 'FirmAdmin' || role === 'Attorney';
+  });
   readonly firmAccentColor = computed(() => this.userSignal()?.firm.accentColorHex ?? '#1E3A5F');
 
   async ensureLoaded(): Promise<AuthUser | null> {

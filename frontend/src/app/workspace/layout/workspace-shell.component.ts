@@ -41,6 +41,27 @@ import { AuthService } from '../../core/auth/auth.service';
             Dashboard
           </a>
           <a
+            routerLink="/app/contacts"
+            routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Contacts
+          </a>
+          <a
+            routerLink="/app/leads"
+            routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Leads
+          </a>
+          <a
+            routerLink="/app/conflicts"
+            routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Conflict Check
+          </a>
+          <a
             routerLink="/app/matters"
             routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
             class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
@@ -138,6 +159,27 @@ import { AuthService } from '../../core/auth/auth.service';
               Close
             </button>
           </div>
+          <a
+            routerLink="/app/contacts"
+            (click)="moreOpen.set(false)"
+            class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            Contacts
+          </a>
+          <a
+            routerLink="/app/leads"
+            (click)="moreOpen.set(false)"
+            class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            Leads Pipeline
+          </a>
+          <a
+            routerLink="/app/conflicts"
+            (click)="moreOpen.set(false)"
+            class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            Conflict Check
+          </a>
           <a
             routerLink="/app/settings"
             (click)="moreOpen.set(false)"
