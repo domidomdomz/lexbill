@@ -5,6 +5,7 @@ using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
+using LexBill.Api.Persistence.Seeding;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -44,6 +45,11 @@ public static class AuthEndpoints
 
         group.MapPost("/login", LoginAsync)
             .WithName("Login")
+            .AllowAnonymous()
+            .RequireRateLimiting(AuthRateLimitPolicy);
+
+        group.MapPost("/demo-login", DemoLoginAsync)
+            .WithName("DemoLogin")
             .AllowAnonymous()
             .RequireRateLimiting(AuthRateLimitPolicy);
 
@@ -228,6 +234,71 @@ public static class AuthEndpoints
             return DomainError.Unauthorized(
                 "auth.invalid_credentials",
                 "Invalid email or password.").ToHttpResult();
+        }
+
+        var now = clock.UtcNow;
+        var rawRefreshToken = tokenService.GenerateRefreshToken();
+        db.RefreshTokens.Add(new RefreshToken
+        {
+            Id = Guid.NewGuid(),
+            FirmId = firm.Id,
+            UserId = user.Id,
+            TokenFamilyId = Guid.NewGuid(),
+            TokenHash = tokenService.HashToken(rawRefreshToken),
+            ExpiresAt = tokenService.GetRefreshTokenExpiry(),
+            CreatedAt = now,
+        });
+        await db.SaveChangesAsync(ct);
+
+        var accessToken = tokenService.CreateAccessToken(user, firm);
+        tokenService.AppendAuthCookies(httpContext, accessToken, rawRefreshToken, env.IsDevelopment());
+
+        return Results.Ok(ToResponse(user, firm));
+    }
+
+    private static readonly HashSet<string> AllowedDemoRoles = new(StringComparer.OrdinalIgnoreCase)
+    {
+        AuthPolicies.FirmAdmin,
+        AuthPolicies.Attorney,
+        AuthPolicies.Billing,
+    };
+
+    private static async Task<IResult> DemoLoginAsync(
+        DemoLoginRequest request,
+        DemoFirmSeeder seeder,
+        AppDbContext db,
+        JwtTokenService tokenService,
+        IClock clock,
+        IHostEnvironment env,
+        HttpContext httpContext,
+        CancellationToken ct)
+    {
+        var requestedRole = request.Role?.Trim() ?? string.Empty;
+        if (!AllowedDemoRoles.Contains(requestedRole))
+        {
+            return DomainError.Validation(
+                "One or more validation errors occurred.",
+                new Dictionary<string, string[]>
+                {
+                    ["role"] = ["Role must be one of: FirmAdmin, Attorney, Billing."],
+                }).ToHttpResult();
+        }
+
+        var canonicalRole = AllowedDemoRoles.First(r => string.Equals(r, requestedRole, StringComparison.OrdinalIgnoreCase));
+        var demoFirmId = await seeder.SeedIfMissingAsync(ct);
+
+        var firm = await db.Firms.AsNoTracking()
+            .SingleOrDefaultAsync(f => f.Id == demoFirmId && f.IsDemo, ct);
+        if (firm is null)
+        {
+            return DomainError.NotFound("demo.not_found", "Demo firm is not available.").ToHttpResult();
+        }
+
+        var user = await db.Users.AsNoTracking()
+            .FirstOrDefaultAsync(u => u.FirmId == firm.Id && u.IsActive && u.Role == canonicalRole, ct);
+        if (user is null)
+        {
+            return DomainError.NotFound("demo.user_not_found", $"Demo account for role '{canonicalRole}' was not found.").ToHttpResult();
         }
 
         var now = clock.UtcNow;

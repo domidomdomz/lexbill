@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.RateLimiting;
 using FluentValidation;
@@ -28,6 +29,7 @@ using LexBill.Api.Features.Reports;
 using LexBill.Api.Features.TimeEntries;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
+using LexBill.Api.Persistence.Seeding;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
@@ -47,6 +49,7 @@ builder.Services.AddSingleton<IPaymentProvider, ManualPaymentProvider>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
 builder.Services.AddScoped<IAuditWriter, DbAuditWriter>();
 builder.Services.AddScoped<JwtTokenService>();
+builder.Services.AddScoped<DemoFirmSeeder>();
 
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
 builder.Services.AddHttpClient<ResendEmailSender>();
@@ -163,6 +166,34 @@ builder.Services.AddRateLimiter(options =>
                 QueueLimit = 0,
             });
     });
+
+    options.AddPolicy(DemoEndpoints.DemoResetRateLimitPolicy, httpContext =>
+    {
+        var config = httpContext.RequestServices.GetRequiredService<IConfiguration>();
+        var configuredSecret = config["Demo:ResetSecret"];
+        if (!string.IsNullOrEmpty(configuredSecret) &&
+            httpContext.Request.Headers.TryGetValue(DemoEndpoints.DemoResetSecretHeader, out var headerValues))
+        {
+            var providedSecret = headerValues.ToString();
+            var expectedBytes = Encoding.UTF8.GetBytes(configuredSecret);
+            var providedBytes = Encoding.UTF8.GetBytes(providedSecret);
+            if (expectedBytes.Length == providedBytes.Length &&
+                CryptographicOperations.FixedTimeEquals(expectedBytes, providedBytes))
+            {
+                return RateLimitPartition.GetNoLimiter("demo-reset-cron");
+            }
+        }
+
+        var permitLimit = config.GetValue("RateLimiting:DemoResetPermitLimit", 1);
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = permitLimit,
+                Window = TimeSpan.FromMinutes(2),
+                QueueLimit = 0,
+            });
+    });
 });
 
 var app = builder.Build();
@@ -194,6 +225,7 @@ app.MapInvoiceEndpoints();
 app.MapPaymentEndpoints();
 app.MapReportEndpoints();
 app.MapAuditEndpoints();
+app.MapDemoEndpoints();
 app.MapDemoOutboxEndpoints();
 app.MapClientPortalEndpoints();
 

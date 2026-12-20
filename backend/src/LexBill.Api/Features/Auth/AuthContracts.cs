@@ -10,6 +10,8 @@ public sealed record LoginRequest(
     string Email,
     string Password);
 
+public sealed record DemoLoginRequest(string Role);
+
 public sealed record FirmSummaryDto(
     Guid Id,
     string Name,
