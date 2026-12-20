@@ -5,6 +5,7 @@ public static class AuthPolicies
     public const string AdminOnly = "AdminOnly";
     public const string BillingAccess = "BillingAccess";
     public const string LegalOps = "LegalOps";
+    public const string ContactsWrite = "ContactsWrite";
     public const string ReportsAccess = "ReportsAccess";
     public const string AnyMember = "AnyMember";
 

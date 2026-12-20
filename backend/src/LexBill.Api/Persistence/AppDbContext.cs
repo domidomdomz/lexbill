@@ -20,6 +20,7 @@ public sealed class AppDbContext(
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<PracticeArea> PracticeAreas => Set<PracticeArea>();
     public DbSet<LeadStage> LeadStages => Set<LeadStage>();
+    public DbSet<Contact> Contacts => Set<Contact>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

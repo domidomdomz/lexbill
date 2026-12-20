@@ -5,6 +5,7 @@ using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Features.Auth;
+using LexBill.Api.Features.Contacts;
 using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
 using LexBill.Api.Persistence;
@@ -82,6 +83,7 @@ builder.Services.AddAuthorizationBuilder()
     .AddPolicy(AuthPolicies.AdminOnly, policy => policy.RequireRole(AuthPolicies.FirmAdmin))
     .AddPolicy(AuthPolicies.BillingAccess, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Billing))
     .AddPolicy(AuthPolicies.LegalOps, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Attorney))
+    .AddPolicy(AuthPolicies.ContactsWrite, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Attorney, AuthPolicies.Staff))
     .AddPolicy(AuthPolicies.ReportsAccess, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Billing, AuthPolicies.Attorney))
     .AddPolicy(AuthPolicies.AnyMember, policy => policy.RequireRole(AuthPolicies.FirmAdmin, AuthPolicies.Attorney, AuthPolicies.Billing, AuthPolicies.Staff));
 
@@ -127,6 +129,7 @@ app.UseAuthorization();
 app.MapHealthEndpoints();
 app.MapAuthEndpoints();
 app.MapFirmSettingsEndpoints();
+app.MapContactEndpoints();
 
 app.Run();
 
