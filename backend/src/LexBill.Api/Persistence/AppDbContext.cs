@@ -29,6 +29,9 @@ public sealed class AppDbContext(
     public DbSet<TimeEntry> TimeEntries => Set<TimeEntry>();
     public DbSet<Attachment> Attachments => Set<Attachment>();
     public DbSet<Expense> Expenses => Set<Expense>();
+    public DbSet<Invoice> Invoices => Set<Invoice>();
+    public DbSet<InvoiceLine> InvoiceLines => Set<InvoiceLine>();
+    public DbSet<InvoiceCounter> InvoiceCounters => Set<InvoiceCounter>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

@@ -13,6 +13,7 @@ using LexBill.Api.Features.Contacts;
 using LexBill.Api.Features.Expenses;
 using LexBill.Api.Features.FirmSettings;
 using LexBill.Api.Features.Health;
+using LexBill.Api.Features.Invoices;
 using LexBill.Api.Features.Leads;
 using LexBill.Api.Features.Matters;
 using LexBill.Api.Features.Rates;
@@ -158,6 +159,7 @@ app.MapRateEndpoints();
 app.MapTimeEntryEndpoints();
 app.MapAttachmentEndpoints();
 app.MapExpenseEndpoints();
+app.MapInvoiceEndpoints();
 
 app.Run();
 
