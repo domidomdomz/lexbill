@@ -55,7 +55,21 @@ export const routes: Routes = [
             (m) => m.MatterDetailComponent,
           ),
       },
-      { path: 'time', component: WorkspaceSectionComponent, data: { title: 'Log Time' } },
+      {
+        path: 'time',
+        loadComponent: () =>
+          import('./workspace/time/time-log.component').then((m) => m.TimeLogComponent),
+      },
+      {
+        path: 'expenses',
+        loadComponent: () =>
+          import('./workspace/expenses/expenses.component').then((m) => m.ExpensesComponent),
+      },
+      {
+        path: 'rates',
+        loadComponent: () =>
+          import('./workspace/rates/rate-cards.component').then((m) => m.RateCardsComponent),
+      },
       { path: 'invoices', component: WorkspaceSectionComponent, data: { title: 'Invoices' } },
       {
         path: 'settings',

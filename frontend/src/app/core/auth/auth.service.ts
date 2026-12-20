@@ -53,6 +53,10 @@ export class AuthService {
     const role = this.userSignal()?.role;
     return role === 'FirmAdmin' || role === 'Attorney';
   });
+  readonly canManageBilling = computed(() => {
+    const role = this.userSignal()?.role;
+    return role === 'FirmAdmin' || role === 'Billing';
+  });
   readonly firmAccentColor = computed(() => this.userSignal()?.firm.accentColorHex ?? '#1E3A5F');
 
   async ensureLoaded(): Promise<AuthUser | null> {

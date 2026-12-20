@@ -1,6 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { TimerStateService } from '../time/timer-state.service';
 
 @Component({
   selector: 'app-workspace-shell',
@@ -32,7 +33,7 @@ import { AuthService } from '../../core/auth/auth.service';
           </div>
         </div>
 
-        <nav class="flex-1 px-3 py-4 space-y-1" aria-label="Primary navigation">
+        <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" aria-label="Primary navigation">
           <a
             routerLink="/app/dashboard"
             routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
@@ -74,6 +75,20 @@ import { AuthService } from '../../core/auth/auth.service';
             class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
           >
             + Log Time
+          </a>
+          <a
+            routerLink="/app/expenses"
+            routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Expenses
+          </a>
+          <a
+            routerLink="/app/rates"
+            routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
+          >
+            Rate Cards
           </a>
           <a
             routerLink="/app/invoices"
@@ -129,11 +144,82 @@ import { AuthService } from '../../core/auth/auth.service';
       </header>
 
       <!-- Main Content -->
-      <main class="flex-1 lg:pl-64 pb-20 lg:pb-8">
+      <main
+        class="flex-1 lg:pl-64 lg:pb-8"
+        [class.pb-36]="!!timerState.activeTimer()"
+        [class.pb-20]="!timerState.activeTimer()"
+      >
+        <!-- Desktop Persistent Running Timer Strip -->
+        @if (timerState.activeTimer(); as running) {
+          <div
+            class="hidden lg:flex sticky top-0 z-20 items-center justify-between gap-4 px-6 py-2.5 bg-slate-900 text-white border-b border-slate-800 shadow-sm"
+            role="region"
+            aria-label="Active timer bar"
+          >
+            <a routerLink="/app/time" class="flex items-center gap-3 min-w-0 hover:opacity-90">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+              <span class="font-mono text-sm font-bold text-emerald-400 tabular-nums shrink-0">
+                {{ timerState.formattedElapsed() }}
+              </span>
+              <span class="text-xs font-medium text-slate-200 truncate">
+                {{ running.matterCode }} · {{ running.matterTitle }}
+                @if (running.description) {
+                  <span class="text-slate-400"> — {{ running.description }}</span>
+                }
+              </span>
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <a
+                routerLink="/app/time"
+                class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200"
+              >
+                Open
+              </a>
+              <button
+                type="button"
+                (click)="onQuickStopTimer()"
+                [disabled]="timerState.busy()"
+                class="px-3 py-1 rounded-md text-xs font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer disabled:opacity-60"
+              >
+                {{ timerState.busy() ? 'Stopping…' : 'Stop & Save' }}
+              </button>
+            </div>
+          </div>
+        }
+
         <div class="max-w-5xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
           <router-outlet />
         </div>
       </main>
+
+      <!-- Mobile Persistent Mini Timer Bar (sits above bottom nav) -->
+      @if (timerState.activeTimer(); as running) {
+        <div
+          class="lg:hidden fixed inset-x-0 bottom-16 z-20 px-3 py-2 bg-slate-900 text-white border-t border-slate-800 shadow-lg flex items-center justify-between gap-2"
+          role="region"
+          aria-label="Mobile active timer bar"
+        >
+          <a routerLink="/app/time" class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <span class="font-mono text-xs font-bold text-emerald-400 tabular-nums shrink-0">
+              {{ timerState.formattedElapsed() }}
+            </span>
+            <span class="text-xs text-slate-200 truncate">
+              {{ running.matterCode || running.matterTitle }}
+            </span>
+          </a>
+
+          <button
+            type="button"
+            (click)="onQuickStopTimer()"
+            [disabled]="timerState.busy()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shrink-0 cursor-pointer disabled:opacity-60"
+          >
+            {{ timerState.busy() ? '…' : 'Stop & Save' }}
+          </button>
+        </div>
+      }
 
       <!-- Mobile More Sheet -->
       @if (moreOpen()) {
@@ -159,6 +245,20 @@ import { AuthService } from '../../core/auth/auth.service';
               Close
             </button>
           </div>
+          <a
+            routerLink="/app/expenses"
+            (click)="moreOpen.set(false)"
+            class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            Expenses &amp; Receipts
+          </a>
+          <a
+            routerLink="/app/rates"
+            (click)="moreOpen.set(false)"
+            class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            Rate Cards
+          </a>
           <a
             routerLink="/app/contacts"
             (click)="moreOpen.set(false)"
@@ -245,10 +345,15 @@ import { AuthService } from '../../core/auth/auth.service';
     </div>
   `,
 })
-export class WorkspaceShellComponent {
+export class WorkspaceShellComponent implements OnInit {
   readonly auth = inject(AuthService);
+  readonly timerState = inject(TimerStateService);
   private readonly router = inject(Router);
   readonly moreOpen = signal(false);
+
+  ngOnInit(): void {
+    void this.timerState.refresh();
+  }
 
   firmInitials(): string {
     const name = this.auth.user()?.firm?.name ?? 'LB';
@@ -260,8 +365,17 @@ export class WorkspaceShellComponent {
       .join('');
   }
 
+  async onQuickStopTimer(): Promise<void> {
+    try {
+      await this.timerState.stop();
+    } catch {
+      await this.router.navigateByUrl('/app/time');
+    }
+  }
+
   async onLogout(): Promise<void> {
     this.moreOpen.set(false);
+    this.timerState.clear();
     await this.auth.logout();
     await this.router.navigateByUrl('/login');
   }

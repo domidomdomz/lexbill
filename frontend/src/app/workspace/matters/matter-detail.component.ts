@@ -466,6 +466,7 @@ export type MatterTab = 'overview' | 'parties' | 'time' | 'expenses' | 'invoices
               <h2 class="text-base font-semibold text-slate-900">Time Entries</h2>
               <a
                 routerLink="/app/time"
+                [queryParams]="{ matterId: m.id }"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white"
                 [style.background-color]="auth.firmAccentColor()"
               >
@@ -473,17 +474,27 @@ export type MatterTab = 'overview' | 'parties' | 'time' | 'expenses' | 'invoices
               </a>
             </div>
             <p class="text-sm text-slate-600">
-              Time entries and live mobile timer logs for <span class="font-mono">{{ m.code }}</span> will appear here once Time &amp; Rate Cards are enabled in Phase 3.
+              Start a live timer or record billable hours for <span class="font-mono">{{ m.code }}</span> on the Log Time screen.
             </p>
           </section>
         }
 
         <!-- EXPENSES TAB -->
         @if (activeTab() === 'expenses') {
-          <section class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
-            <h2 class="text-base font-semibold text-slate-900">Expenses &amp; Receipts</h2>
+          <section class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-semibold text-slate-900">Expenses &amp; Receipts</h2>
+              <a
+                routerLink="/app/expenses"
+                [queryParams]="{ matterId: m.id }"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white"
+                [style.background-color]="auth.firmAccentColor()"
+              >
+                + Log Expense
+              </a>
+            </div>
             <p class="text-sm text-slate-600">
-              Billable disbursements and receipt attachments for <span class="font-mono">{{ m.code }}</span> will appear here once Expenses are enabled in Phase 3.
+              Log billable disbursements and capture receipt photos for <span class="font-mono">{{ m.code }}</span> on the Expenses screen.
             </p>
           </section>
         }
