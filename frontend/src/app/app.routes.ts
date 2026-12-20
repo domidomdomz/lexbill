@@ -75,7 +75,34 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./workspace/rates/rate-cards.component').then((m) => m.RateCardsComponent),
       },
-      { path: 'invoices', component: WorkspaceSectionComponent, data: { title: 'Invoices' } },
+      {
+        path: 'invoices',
+        loadComponent: () =>
+          import('./workspace/invoices/invoices-list.component').then(
+            (m) => m.InvoicesListComponent,
+          ),
+      },
+      {
+        path: 'invoices/new',
+        loadComponent: () =>
+          import('./workspace/invoices/invoice-draft-builder.component').then(
+            (m) => m.InvoiceDraftBuilderComponent,
+          ),
+      },
+      {
+        path: 'invoices/:id',
+        loadComponent: () =>
+          import('./workspace/invoices/invoice-detail.component').then(
+            (m) => m.InvoiceDetailComponent,
+          ),
+      },
+      {
+        path: 'demo-outbox',
+        loadComponent: () =>
+          import('./workspace/demo-outbox/demo-outbox.component').then(
+            (m) => m.DemoOutboxComponent,
+          ),
+      },
       {
         path: 'settings',
         loadComponent: () =>

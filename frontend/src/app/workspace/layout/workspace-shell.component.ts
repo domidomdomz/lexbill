@@ -97,6 +97,18 @@ import { TimerStateService } from '../time/timer-state.service';
           >
             Invoices
           </a>
+          @if (auth.user()?.firm?.isDemo) {
+            <a
+              routerLink="/app/demo-outbox"
+              routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+              class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"
+            >
+              <span>Demo Outbox</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700">
+                Sandbox
+              </span>
+            </a>
+          }
           <a
             routerLink="/app/settings"
             routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
@@ -280,6 +292,18 @@ import { TimerStateService } from '../time/timer-state.service';
           >
             Conflict Check
           </a>
+          @if (auth.user()?.firm?.isDemo) {
+            <a
+              routerLink="/app/demo-outbox"
+              (click)="moreOpen.set(false)"
+              class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+            >
+              <span>Demo Outbox</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700">
+                Sandbox
+              </span>
+            </a>
+          }
           <a
             routerLink="/app/settings"
             (click)="moreOpen.set(false)"

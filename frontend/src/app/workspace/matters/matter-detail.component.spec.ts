@@ -25,6 +25,7 @@ const MOCK_AUTH = {
   isAdmin: () => false,
   canWriteContacts: () => true,
   canManageLegalOps: () => true,
+  canManageBilling: () => false,
   firmAccentColor: () => '#1E3A5F',
 };
 

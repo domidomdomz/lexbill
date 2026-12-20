@@ -502,17 +502,30 @@ export type MatterTab = 'overview' | 'parties' | 'time' | 'expenses' | 'invoices
         <!-- INVOICES TAB -->
         @if (activeTab() === 'invoices') {
           <section class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base font-semibold text-slate-900">Invoices</h2>
-              <a
-                routerLink="/app/invoices"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50"
-              >
-                Go to Invoices
-              </a>
+              <div class="flex items-center gap-2">
+                <a
+                  routerLink="/app/invoices"
+                  [queryParams]="{ matterId: m.id }"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50"
+                >
+                  View Matter Invoices
+                </a>
+                @if (auth.canManageBilling()) {
+                  <a
+                    routerLink="/app/invoices/new"
+                    [queryParams]="{ matterId: m.id }"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white"
+                    [style.background-color]="auth.firmAccentColor()"
+                  >
+                    + New Draft Invoice
+                  </a>
+                }
+              </div>
             </div>
             <p class="text-sm text-slate-600">
-              Draft, finalized, and paid invoices for <span class="font-mono">{{ m.code }}</span> will appear here once Invoicing is enabled in Phase 4.
+              Create draft invoices from unbilled time &amp; expenses or manage finalized invoices for <span class="font-mono">{{ m.code }}</span>.
             </p>
           </section>
         }
