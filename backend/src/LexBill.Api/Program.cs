@@ -13,6 +13,7 @@ using LexBill.Api.Features.Health;
 using LexBill.Api.Features.Leads;
 using LexBill.Api.Features.Matters;
 using LexBill.Api.Features.Rates;
+using LexBill.Api.Features.TimeEntries;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -140,6 +141,7 @@ app.MapLeadEndpoints();
 app.MapConflictEndpoints();
 app.MapMatterEndpoints();
 app.MapRateEndpoints();
+app.MapTimeEntryEndpoints();
 
 app.Run();
 
