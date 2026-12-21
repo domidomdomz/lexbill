@@ -45,6 +45,26 @@ var exportOpenApiPath = exportOpenApiIndex >= 0 && exportOpenApiIndex + 1 < args
 
 var builder = WebApplication.CreateBuilder(args);
 
+var sentryDsn = builder.Configuration["Sentry:Dsn"] ?? Environment.GetEnvironmentVariable("SENTRY_DSN");
+if (exportOpenApiPath is null && !string.IsNullOrWhiteSpace(sentryDsn))
+{
+    builder.WebHost.UseSentry(options =>
+    {
+        options.Dsn = sentryDsn;
+        options.Environment = builder.Environment.EnvironmentName;
+        options.TracesSampleRate = builder.Configuration.GetValue("Sentry:TracesSampleRate", 0.1);
+        options.SendDefaultPii = false;
+    });
+}
+
+if (exportOpenApiPath is null &&
+    string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS")) &&
+    Environment.GetEnvironmentVariable("PORT") is { Length: > 0 } portEnv &&
+    int.TryParse(portEnv, out var boundPort))
+{
+    builder.WebHost.UseUrls($"http://+:{boundPort}");
+}
+
 if (exportOpenApiPath is not null)
 {
     builder.WebHost.UseUrls("http://127.0.0.1:0");

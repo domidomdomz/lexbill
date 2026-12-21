@@ -80,5 +80,57 @@ npm --prefix frontend test -- --watch=false
 
 - `backend/src/LexBill.Api` — `.NET 10` Minimal API modular monolith (`Common/`, `Persistence/`, `Features/`)
 - `backend/tests/` — `LexBill.UnitTests`, `LexBill.IntegrationTests` (Testcontainers), `LexBill.ArchTests`
+- `backend/Dockerfile` — Multi-stage Linux container for Koyeb / Cloud Run / Render
 - `frontend/` — Angular standalone + Signals + `@angular/ssr` (`outputMode: "static"`) + Tailwind CSS v4
+- `.github/workflows/ci.yml` — GitHub Actions CI (`dotnet test`, Angular SSR build & Vitest, `npm audit`, OpenAPI drift check, Docker build)
 - `docs/SPEC.md` & `docs/PLAN.md` — Product specification and phased implementation plan
+
+## Architecture
+
+```mermaid
+flowchart LR
+  User["Browser / Mobile / AI Agent"] --> Edge["Vercel Edge (Static SSR + middleware.ts)"]
+  Edge -->|"/, /features, /demo, /developers, /llms.txt"| Static["Prerendered HTML / Markdown"]
+  Edge -->|"/api/* rewrite (same-origin cookies)"| API[".NET 10 Minimal API (Koyeb / Cloud Run)"]
+  API --> DB[("Neon PostgreSQL 16 (EF Core + pg_trgm)")]
+  API --> R2["Cloudflare R2 (Receipts & Invoice PDFs)"]
+  API --> Email["Resend / SMTP / Demo Outbox"]
+  API -.-> Sentry["Sentry (Optional Error Tracking)"]
+  Edge -.-> Sentry
+```
+
+## Free-Tier Production Deployment Guide
+
+LexBill is designed to run on **$0 free-tier platforms**:
+
+1. **Database (Neon PostgreSQL 16)**
+   - Create a Neon project and copy the pooled connection string (`sslmode=require`).
+   - Apply EF Core migrations against Neon:
+     ```powershell
+     $env:ConnectionStrings__DefaultConnection = "<NEON_CONNECTION_STRING>"
+     dotnet ef database update --project backend/src/LexBill.Api
+     ```
+
+2. **Object Storage (Cloudflare R2)**
+   - Create an R2 bucket (e.g. `lexbill-uploads`) and an S3-compatible API token.
+   - Configure `Storage__Provider=S3`, `Storage__Endpoint`, `Storage__BucketName`, `Storage__AccessKey`, and `Storage__SecretKey`.
+
+3. **Email Delivery (Resend)**
+   - Verify a sender domain (or use Resend's sandbox for testing) and set `Email__Provider=Resend`, `Email__ResendApiKey`, and `Email__FromAddress`.
+   - The public Demo Firm always routes emails to the in-app **Demo Outbox** instead of sending external emails.
+
+4. **Backend API (Koyeb / Cloud Run / Render)**
+   - Deploy directly from `backend/Dockerfile` (build context: `backend/`).
+   - Set environment variables:
+     - `ConnectionStrings__DefaultConnection`
+     - `Jwt__Issuer`, `Jwt__Audience`, `Jwt__SigningKey` (32+ char random secret)
+     - `Storage__*` and `Email__*`
+     - `Demo__ResetSecret` (for scheduled demo resets)
+     - `Sentry__Dsn` (optional; enables `Sentry.AspNetCore` when set)
+   - Verify `GET /api/health` and `GET /api/health/ready` return `200 OK`.
+
+5. **Frontend (Vercel)**
+   - Connect the repository with Root Directory set to `frontend`.
+   - Update `frontend/vercel.json` `/api/:path*` destination to your deployed backend URL.
+   - Optionally add `<meta name="sentry-dsn" content="https://..." />` in `frontend/src/index.html` to enable frontend Sentry error reporting.
+   - Free-tier cold starts are handled gracefully by `coldStartInterceptor`, which shows a non-intrusive waking-up banner whenever `/api/*` requests take longer than 2.5 seconds.

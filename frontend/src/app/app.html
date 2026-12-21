@@ -1,1 +1,26 @@
+@if (coldStart.isWakingUp()) {
+  <div
+    role="status"
+    aria-live="polite"
+    data-testid="cold-start-banner"
+    class="fixed inset-x-0 top-0 z-50 border-b border-amber-300 bg-amber-50/95 px-4 py-2.5 text-sm text-amber-950 shadow-sm backdrop-blur"
+  >
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span
+          aria-hidden="true"
+          class="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-amber-500"
+        ></span>
+        <span>Waking up the API server on free-tier hosting… this usually takes a few seconds.</span>
+      </div>
+      <button
+        type="button"
+        (click)="coldStart.dismiss()"
+        class="rounded-md px-2 py-1 text-xs font-medium text-amber-900 hover:bg-amber-200/70"
+      >
+        Dismiss
+      </button>
+    </div>
+  </div>
+}
 <router-outlet />

@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (.NET 10)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore backend/LexBill.sln
+
+      - name: Build
+        run: dotnet build backend/LexBill.sln --configuration Release --no-restore
+
+      - name: Test (Unit, Integration, Architecture)
+        run: dotnet test backend/LexBill.sln --configuration Release --no-build --verbosity normal
+
+  frontend:
+    name: Frontend (Angular SSR + Vitest + Audit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Production audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build (Static SSR Prerender)
+        run: npm run build
+
+      - name: Unit tests
+        run: npm test -- --watch=false
+
+  openapi-drift:
+    name: OpenAPI Drift Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps
+
+      - name: Regenerate OpenAPI spec and TypeScript schema
+        working-directory: frontend
+        run: npm run openapi:sync
+
+      - name: Verify zero OpenAPI drift
+        run: git diff --exit-code frontend/public/openapi.json frontend/src/app/core/api/schema.d.ts
+
+  docker:
+    name: Backend Docker Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build multi-stage backend image
+        run: docker build -f backend/Dockerfile -t lexbill-api:ci backend
