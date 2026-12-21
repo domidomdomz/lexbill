@@ -36,10 +36,40 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+
+var exportOpenApiIndex = Array.FindIndex(args, a => string.Equals(a, "--export-openapi", StringComparison.Ordinal));
+var exportOpenApiPath = exportOpenApiIndex >= 0 && exportOpenApiIndex + 1 < args.Length
+    ? args[exportOpenApiIndex + 1]
+    : null;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
+if (exportOpenApiPath is not null)
+{
+    builder.WebHost.UseUrls("http://127.0.0.1:0");
+    builder.Logging.SetMinimumLevel(LogLevel.Warning);
+    if (string.IsNullOrEmpty(builder.Configuration["Jwt:SigningKey"]))
+    {
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["Jwt:SigningKey"] = "OPENAPI_EXPORT_PLACEHOLDER_KEY_MIN_32_CHARS",
+        });
+    }
+}
+
+builder.Services.AddOpenApi(options =>
+{
+    options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_1;
+    options.AddDocumentTransformer((document, _, _) =>
+    {
+        document.Info.Title = "LexBill API";
+        document.Info.Version = "v1";
+        document.Info.Description = "Multi-tenant Law Firm CRM & Billing API (RFC 7807 ProblemDetails errors, HttpOnly cookie JWT auth).";
+        document.Servers = [new OpenApiServer { Url = "/" }];
+        return Task.CompletedTask;
+    });
+});
 builder.Services.AddProblemDetails();
 builder.Services.AddHttpContextAccessor();
 
@@ -48,6 +78,7 @@ builder.Services.AddSingleton<IInvoicePdfGenerator, QuestPdfInvoiceGenerator>();
 builder.Services.AddSingleton<IPaymentProvider, ManualPaymentProvider>();
 builder.Services.AddScoped<ITenantContext, HttpTenantContext>();
 builder.Services.AddScoped<IAuditWriter, DbAuditWriter>();
+builder.Services.AddScoped<IAttachmentUploadService, AttachmentUploadService>();
 builder.Services.AddScoped<JwtTokenService>();
 builder.Services.AddScoped<DemoFirmSeeder>();
 
@@ -200,6 +231,7 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 
+app.MapOpenApi("/openapi.json");
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -228,6 +260,32 @@ app.MapAuditEndpoints();
 app.MapDemoEndpoints();
 app.MapDemoOutboxEndpoints();
 app.MapClientPortalEndpoints();
+
+if (exportOpenApiPath is not null)
+{
+    await app.StartAsync();
+    try
+    {
+        var address = app.Urls.First();
+        using var httpClient = new HttpClient { BaseAddress = new Uri(address) };
+        var json = await httpClient.GetStringAsync("/openapi.json");
+        var fullPath = Path.GetFullPath(exportOpenApiPath);
+        var directory = Path.GetDirectoryName(fullPath);
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        await File.WriteAllTextAsync(fullPath, json + Environment.NewLine, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        Console.WriteLine($"Exported OpenAPI 3.1 document to {fullPath}");
+    }
+    finally
+    {
+        await app.StopAsync();
+    }
+
+    return;
+}
 
 app.Run();
 

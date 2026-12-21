@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:frontend": "node dist/frontend/server/server.mjs"
+    "serve:ssr:frontend": "node dist/frontend/server/server.mjs",
+    "openapi:export": "dotnet build ../backend/src/LexBill.Api && dotnet exec ../backend/src/LexBill.Api/bin/Debug/net10.0/LexBill.Api.dll --export-openapi public/openapi.json",
+    "openapi:types": "openapi-typescript public/openapi.json -o src/app/core/api/schema.d.ts",
+    "openapi:sync": "npm run openapi:export && npm run openapi:types"
   },
   "private": true,
   "packageManager": "npm@10.9.3",
@@ -32,6 +35,7 @@
     "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",
     "jsdom": "^28.0.0",
+    "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.35",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.3.5",

@@ -3,7 +3,6 @@ using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Errors;
 using LexBill.Api.Common.Storage;
 using LexBill.Api.Common.Tenancy;
-using LexBill.Api.Common.Time;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -36,78 +35,12 @@ public static class AttachmentEndpoints
         return app;
     }
 
-    internal static async Task<Result<Attachment>> SaveValidatedFileAsync(
-        IFormFile? file,
-        AppDbContext db,
-        IFileStorage storage,
-        ITenantContext tenantContext,
-        IClock clock,
-        IAuditWriter audit,
-        CancellationToken ct)
-    {
-        if (file is null || file.Length <= 0)
-        {
-            return Result<Attachment>.Failure(DomainError.Validation("A non-empty file is required."));
-        }
-
-        if (file.Length > FileSignatureValidator.MaxFileSizeBytes)
-        {
-            return Result<Attachment>.Failure(
-                DomainError.Validation($"File exceeds the maximum allowed size of {FileSignatureValidator.MaxFileSizeBytes / (1024 * 1024)} MB."));
-        }
-
-        await using var stream = file.OpenReadStream();
-        var validationResult = await FileSignatureValidator.ValidateStreamAsync(stream, file.Length, ct);
-        if (!validationResult.IsSuccess)
-        {
-            return Result<Attachment>.Failure(validationResult.Error!);
-        }
-
-        var validated = validationResult.Value!;
-        var firmId = tenantContext.RequireFirmId();
-        var userId = tenantContext.RequireUserId();
-        var attachmentId = Guid.NewGuid();
-        var safeFileName = SanitizeFileName(file.FileName, validated.Extension);
-        var storageKey = $"firms/{firmId:N}/attachments/{attachmentId:N}{validated.Extension}";
-
-        await storage.SaveAsync(storageKey, stream, validated.ContentType, ct);
-
-        var attachment = new Attachment
-        {
-            Id = attachmentId,
-            FirmId = firmId,
-            UploadedByUserId = userId,
-            FileName = safeFileName,
-            ContentType = validated.ContentType,
-            SizeBytes = validated.SizeBytes,
-            StorageKey = storageKey,
-            CreatedAt = clock.UtcNow,
-        };
-
-        db.Attachments.Add(attachment);
-        await db.SaveChangesAsync(ct);
-
-        await audit.WriteAsync(
-            new AuditEvent(
-                "attachment.uploaded",
-                nameof(Attachment),
-                attachment.Id,
-                new { attachment.FileName, attachment.ContentType, attachment.SizeBytes }),
-            ct);
-
-        return Result<Attachment>.Success(attachment);
-    }
-
     private static async Task<IResult> UploadAttachmentAsync(
         IFormFile? file,
-        AppDbContext db,
-        IFileStorage storage,
-        ITenantContext tenantContext,
-        IClock clock,
-        IAuditWriter audit,
+        IAttachmentUploadService uploadService,
         CancellationToken ct)
     {
-        var result = await SaveValidatedFileAsync(file, db, storage, tenantContext, clock, audit, ct);
+        var result = await uploadService.SaveValidatedFileAsync(file, ct);
         if (!result.IsSuccess)
         {
             return result.Error!.ToHttpResult();
@@ -195,24 +128,6 @@ public static class AttachmentEndpoints
             ct);
 
         return Results.NoContent();
-    }
-
-    private static string SanitizeFileName(string? rawFileName, string fallbackExtension)
-    {
-        var name = Path.GetFileName(rawFileName ?? string.Empty).Trim();
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            name = $"upload{fallbackExtension}";
-        }
-
-        if (name.Length > 255)
-        {
-            var ext = Path.GetExtension(name);
-            var stem = name[..Math.Max(1, 255 - ext.Length)];
-            name = stem + ext;
-        }
-
-        return name;
     }
 
     internal static AttachmentDto ToDto(Attachment a) => new(

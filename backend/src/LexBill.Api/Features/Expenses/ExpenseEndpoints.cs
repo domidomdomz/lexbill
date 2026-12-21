@@ -6,7 +6,6 @@ using LexBill.Api.Common.Storage;
 using LexBill.Api.Common.Tenancy;
 using LexBill.Api.Common.Time;
 using LexBill.Api.Domain.Billing;
-using LexBill.Api.Features.Attachments;
 using LexBill.Api.Persistence;
 using LexBill.Api.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -320,10 +319,9 @@ public static class ExpenseEndpoints
         Guid id,
         IFormFile? file,
         AppDbContext db,
-        IFileStorage storage,
+        IAttachmentUploadService uploadService,
         ITenantContext tenantContext,
         IClock clock,
-        IAuditWriter audit,
         CancellationToken ct)
     {
         var expense = await db.Expenses.FirstOrDefaultAsync(e => e.Id == id, ct);
@@ -347,8 +345,7 @@ public static class ExpenseEndpoints
                 "You can only upload receipts for your own unbilled expenses.").ToHttpResult();
         }
 
-        var uploadResult = await AttachmentEndpoints.SaveValidatedFileAsync(
-            file, db, storage, tenantContext, clock, audit, ct);
+        var uploadResult = await uploadService.SaveValidatedFileAsync(file, ct);
         if (!uploadResult.IsSuccess)
         {
             return uploadResult.Error!.ToHttpResult();
