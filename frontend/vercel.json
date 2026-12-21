@@ -57,7 +57,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://lexbill-api.koyeb.app/api/:path*"
+      "destination": "https://lexbill.onrender.com/api/:path*"
     },
     {
       "source": "/app/:path*",
