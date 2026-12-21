@@ -48,6 +48,18 @@ public sealed class HealthTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Unknown_api_route_returns_404_problem_details_json()
+    {
+        var response = await _client.GetAsync("/api/does-not-exist");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        var body = await response.Content.ReadAsStringAsync();
+        Assert.Contains("\"status\":404", body);
+        Assert.Contains("\"title\":", body);
+    }
+
+    [Fact]
     public async Task Tenant_query_filter_isolates_practice_areas_between_firms()
     {
         var firmA = new Firm { Id = Guid.NewGuid(), Name = "Firm A LLP", CreatedAt = DateTimeOffset.UtcNow, UpdatedAt = DateTimeOffset.UtcNow };

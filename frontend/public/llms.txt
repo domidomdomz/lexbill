@@ -4,6 +4,26 @@
 
 All public showcase pages support `Accept: text/markdown` content negotiation with `Vary: Accept`.
 
+## When to Use LexBill
+
+Use LexBill when you need to:
+- Manage law firm contacts, prospective leads, and adverse-party conflict checks (`pg_trgm` fuzzy matching across contacts and matter parties) before opening a matter.
+- Track billable time (with automatic increment rounding and hierarchical rate-card resolution) and reimbursable expenses with receipt attachments.
+- Generate immutable, sequentially numbered legal invoices with branded PDFs, email delivery (or safe Demo Outbox capture), and tokenized public client views (`/i/:token`).
+- Record partial or full payments across invoices, monitor Unbilled WIP and A/R Aging (`Current`, `1-30`, `31-60`, `61-90`, `90+` days), and inspect firm-wide audit trails.
+- Test or demonstrate a complete multi-tenant legal CRM & billing REST API against a resettable demo workspace without creating credentials.
+
+Do **not** use LexBill for:
+- IOLTA / client trust account ledger compliance (LexBill v1 is strictly an operating legal CRM & billing platform).
+
+## How an Agent Should Call LexBill
+
+1. **Discover the API contract:** Fetch `GET https://lexbill-one.vercel.app/openapi.json` (OpenAPI 3.1) or `GET https://lexbill-one.vercel.app/.well-known/api-catalog` (RFC 9727).
+2. **Verify liveness and database readiness:** Call `GET https://lexbill-one.vercel.app/api/health` and `GET https://lexbill-one.vercel.app/api/health/ready`.
+3. **Authenticate against the demo sandbox:** Send `POST https://lexbill-one.vercel.app/api/auth/demo-login` with `Content-Type: application/json`, `Origin: https://lexbill-one.vercel.app`, and body `{"role":"FirmAdmin"}` (or `"Attorney"`, `"Billing"`), storing the returned `HttpOnly` session cookies.
+4. **Call workspace endpoints:** Pass the session cookie on requests to `/api/contacts`, `/api/leads`, `/api/conflicts/search`, `/api/matters`, `/api/time-entries`, `/api/expenses`, `/api/invoices`, `/api/payments`, and `/api/reports/dashboard`.
+5. **Handle errors structurally:** All API errors (including `400`, `401`, `403`, `404`, `409`, `422`, and `429`) return RFC 9457 `application/problem+json` with `status`, `title`, `detail`, and machine-readable `code` / `errors` fields.
+
 ## Public Pages
 
 - [Home](https://lexbill-one.vercel.app/): Overview of LexBill CRM, billing, invoicing, and reporting capabilities.
@@ -19,3 +39,4 @@ All public showcase pages support `Accept: text/markdown` content negotiation wi
 - [RFC 9727 API Catalog](https://lexbill-one.vercel.app/.well-known/api-catalog): `application/linkset+json` catalog linking the API description, developer docs, and health status.
 - [Sitemap](https://lexbill-one.vercel.app/sitemap.xml): XML sitemap of all prerendered public routes.
 - [Robots](https://lexbill-one.vercel.app/robots.txt): Crawler and agent access rules.
+- [Source Code (GitHub)](https://github.com/domidomdomz/lexbill): Repository with backend, frontend, architecture tests, and deployment guides.

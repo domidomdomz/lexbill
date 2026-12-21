@@ -250,6 +250,7 @@ builder.Services.AddRateLimiter(options =>
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 app.MapOpenApi("/openapi.json");
 if (app.Environment.IsDevelopment())

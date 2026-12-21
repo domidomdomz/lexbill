@@ -96,6 +96,16 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
               <li><a href="/openapi.json" class="hover:text-slate-900">OpenAPI 3.1 Spec</a></li>
               <li><a href="/llms.txt" class="hover:text-slate-900">llms.txt</a></li>
               <li><a href="/.well-known/api-catalog" class="hover:text-slate-900">RFC 9727 API Catalog</a></li>
+              <li>
+                <a
+                  href="https://github.com/domidomdomz/lexbill"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-slate-900"
+                >
+                  GitHub Repository
+                </a>
+              </li>
             </ul>
           </div>
         </div>
