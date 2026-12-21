@@ -85,6 +85,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
               <li><a routerLink="/features" class="hover:text-slate-900">Features</a></li>
               <li><a routerLink="/demo" class="hover:text-slate-900">Live Demo Sandbox</a></li>
               <li><a routerLink="/about" class="hover:text-slate-900">About</a></li>
+              <li><a routerLink="/contact" class="hover:text-slate-900">Contact</a></li>
               <li><a routerLink="/privacy" class="hover:text-slate-900">Privacy Policy</a></li>
             </ul>
           </div>

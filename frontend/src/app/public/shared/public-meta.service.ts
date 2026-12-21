@@ -11,6 +11,7 @@ export interface PublicPageMeta {
 
 const SITE_ORIGIN = 'https://lexbill-one.vercel.app';
 const SITE_NAME = 'LexBill';
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.svg`;
 
 @Injectable({ providedIn: 'root' })
 export class PublicMetaService {
@@ -31,10 +32,12 @@ export class PublicMetaService {
     this.meta.updateTag({ property: 'og:title', content: fullTitle });
     this.meta.updateTag({ property: 'og:description', content: config.description });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.meta.updateTag({ property: 'og:image', content: DEFAULT_OG_IMAGE });
 
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: fullTitle });
     this.meta.updateTag({ name: 'twitter:description', content: config.description });
+    this.meta.updateTag({ name: 'twitter:image', content: DEFAULT_OG_IMAGE });
 
     this.upsertCanonicalLink(canonicalUrl);
   }

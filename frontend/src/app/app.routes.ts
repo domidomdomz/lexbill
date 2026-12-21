@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/auth/auth.guard';
 import { AboutComponent } from './public/about/about.component';
+import { ContactComponent } from './public/contact/contact.component';
 import { DemoComponent } from './public/demo/demo.component';
 import { DevelopersComponent } from './public/developers/developers.component';
 import { FeaturesComponent } from './public/features/features.component';
@@ -16,6 +17,7 @@ export const routes: Routes = [
   { path: 'demo', component: DemoComponent },
   { path: 'developers', component: DevelopersComponent },
   { path: 'about', component: AboutComponent },
+  { path: 'contact', component: ContactComponent },
   { path: 'privacy', component: PrivacyComponent },
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   { path: 'register', component: RegisterFirmComponent, canActivate: [guestGuard] },

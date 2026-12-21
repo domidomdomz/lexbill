@@ -11,6 +11,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Health
+         * @description Get Health (GET /api/health). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetHealth"];
         put?: never;
         post?: never;
@@ -27,6 +31,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Health Ready
+         * @description Get Health Ready (GET /api/health/ready). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetHealthReady"];
         put?: never;
         post?: never;
@@ -45,6 +53,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Convert Lead To Matter
+         * @description Convert Lead To Matter (POST /api/leads/{id:guid}/convert). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["ConvertLeadToMatter"];
         delete?: never;
         options?: never;
@@ -61,6 +73,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Reset Demo Firm
+         * @description Reset Demo Firm (POST /api/demo/reset). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["ResetDemoFirm"];
         delete?: never;
         options?: never;
@@ -75,6 +91,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Public Demo Summary
+         * @description Get Public Demo Summary (GET /api/public/demo-summary). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetPublicDemoSummary"];
         put?: never;
         post?: never;
@@ -93,6 +113,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Register Firm
+         * @description Register Firm (POST /api/auth/register-firm). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["RegisterFirm"];
         delete?: never;
         options?: never;
@@ -109,6 +133,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Login
+         * @description Login (POST /api/auth/login). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["Login"];
         delete?: never;
         options?: never;
@@ -125,6 +153,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Demo Login
+         * @description Demo Login (POST /api/auth/demo-login). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["DemoLogin"];
         delete?: never;
         options?: never;
@@ -141,6 +173,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Refresh
+         * @description Refresh (POST /api/auth/refresh). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["Refresh"];
         delete?: never;
         options?: never;
@@ -157,6 +193,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Logout
+         * @description Logout (POST /api/auth/logout). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["Logout"];
         delete?: never;
         options?: never;
@@ -171,6 +211,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Current User
+         * @description Get Current User (GET /api/auth/me). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetCurrentUser"];
         put?: never;
         post?: never;
@@ -187,7 +231,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Firm Settings
+         * @description Get Firm Settings (GET /api/firm/settings). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetFirmSettings"];
+        /**
+         * Update Firm Settings
+         * @description Update Firm Settings (PUT /api/firm/settings). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateFirmSettings"];
         post?: never;
         delete?: never;
@@ -203,8 +255,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Practice Areas
+         * @description List Practice Areas (GET /api/firm/practice-areas). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListPracticeAreas"];
         put?: never;
+        /**
+         * Create Practice Area
+         * @description Create Practice Area (POST /api/firm/practice-areas). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreatePracticeArea"];
         delete?: never;
         options?: never;
@@ -220,8 +280,16 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /**
+         * Update Practice Area
+         * @description Update Practice Area (PUT /api/firm/practice-areas/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdatePracticeArea"];
         post?: never;
+        /**
+         * Delete Practice Area
+         * @description Delete Practice Area (DELETE /api/firm/practice-areas/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeletePracticeArea"];
         options?: never;
         head?: never;
@@ -235,8 +303,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Lead Stages
+         * @description List Lead Stages (GET /api/firm/lead-stages). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListLeadStages"];
         put?: never;
+        /**
+         * Create Lead Stage
+         * @description Create Lead Stage (POST /api/firm/lead-stages). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateLeadStage"];
         delete?: never;
         options?: never;
@@ -252,8 +328,16 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /**
+         * Update Lead Stage
+         * @description Update Lead Stage (PUT /api/firm/lead-stages/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateLeadStage"];
         post?: never;
+        /**
+         * Delete Lead Stage
+         * @description Delete Lead Stage (DELETE /api/firm/lead-stages/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteLeadStage"];
         options?: never;
         head?: never;
@@ -267,8 +351,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Firm Users
+         * @description List Firm Users (GET /api/firm/users). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListFirmUsers"];
         put?: never;
+        /**
+         * Create Firm User
+         * @description Create Firm User (POST /api/firm/users). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateFirmUser"];
         delete?: never;
         options?: never;
@@ -289,6 +381,10 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        /**
+         * Update Firm User
+         * @description Update Firm User (PATCH /api/firm/users/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         patch: operations["UpdateFirmUser"];
         trace?: never;
     };
@@ -299,8 +395,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Contacts
+         * @description List Contacts (GET /api/contacts/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListContacts"];
         put?: never;
+        /**
+         * Create Contact
+         * @description Create Contact (POST /api/contacts/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateContact"];
         delete?: never;
         options?: never;
@@ -315,9 +419,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Contact
+         * @description Get Contact (GET /api/contacts/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetContact"];
+        /**
+         * Update Contact
+         * @description Update Contact (PUT /api/contacts/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateContact"];
         post?: never;
+        /**
+         * Delete Contact
+         * @description Delete Contact (DELETE /api/contacts/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteContact"];
         options?: never;
         head?: never;
@@ -331,8 +447,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Leads
+         * @description List Leads (GET /api/leads/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListLeads"];
         put?: never;
+        /**
+         * Create Lead
+         * @description Create Lead (POST /api/leads/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateLead"];
         delete?: never;
         options?: never;
@@ -347,9 +471,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Lead
+         * @description Get Lead (GET /api/leads/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetLead"];
+        /**
+         * Update Lead
+         * @description Update Lead (PUT /api/leads/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateLead"];
         post?: never;
+        /**
+         * Delete Lead
+         * @description Delete Lead (DELETE /api/leads/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteLead"];
         options?: never;
         head?: never;
@@ -369,6 +505,10 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        /**
+         * Move Lead Stage
+         * @description Move Lead Stage (PATCH /api/leads/{id:guid}/stage). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         patch: operations["MoveLeadStage"];
         trace?: never;
     };
@@ -379,8 +519,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Lead Notes
+         * @description List Lead Notes (GET /api/leads/{id:guid}/notes). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListLeadNotes"];
         put?: never;
+        /**
+         * Create Lead Note
+         * @description Create Lead Note (POST /api/leads/{id:guid}/notes). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateLeadNote"];
         delete?: never;
         options?: never;
@@ -398,6 +546,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
+        /**
+         * Delete Lead Note
+         * @description Delete Lead Note (DELETE /api/leads/{id:guid}/notes/{noteId:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteLeadNote"];
         options?: never;
         head?: never;
@@ -411,6 +563,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Search Conflicts
+         * @description Search Conflicts (GET /api/conflicts/search). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["SearchConflicts"];
         put?: never;
         post?: never;
@@ -427,8 +583,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Matters
+         * @description List Matters (GET /api/matters/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListMatters"];
         put?: never;
+        /**
+         * Create Matter
+         * @description Create Matter (POST /api/matters/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateMatter"];
         delete?: never;
         options?: never;
@@ -443,9 +607,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Matter
+         * @description Get Matter (GET /api/matters/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetMatter"];
+        /**
+         * Update Matter
+         * @description Update Matter (PUT /api/matters/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateMatter"];
         post?: never;
+        /**
+         * Delete Matter
+         * @description Delete Matter (DELETE /api/matters/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteMatter"];
         options?: never;
         head?: never;
@@ -459,8 +635,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Matter Parties
+         * @description List Matter Parties (GET /api/matters/{id:guid}/parties). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListMatterParties"];
         put?: never;
+        /**
+         * Create Matter Party
+         * @description Create Matter Party (POST /api/matters/{id:guid}/parties). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateMatterParty"];
         delete?: never;
         options?: never;
@@ -476,8 +660,16 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /**
+         * Update Matter Party
+         * @description Update Matter Party (PUT /api/matters/{id:guid}/parties/{partyId:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateMatterParty"];
         post?: never;
+        /**
+         * Delete Matter Party
+         * @description Delete Matter Party (DELETE /api/matters/{id:guid}/parties/{partyId:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteMatterParty"];
         options?: never;
         head?: never;
@@ -491,8 +683,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Rate Cards
+         * @description List Rate Cards (GET /api/rates/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListRateCards"];
         put?: never;
+        /**
+         * Create Rate Card
+         * @description Create Rate Card (POST /api/rates/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateRateCard"];
         delete?: never;
         options?: never;
@@ -507,6 +707,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Resolve Effective Rate
+         * @description Resolve Effective Rate (GET /api/rates/effective). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ResolveEffectiveRate"];
         put?: never;
         post?: never;
@@ -523,9 +727,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Rate Card
+         * @description Get Rate Card (GET /api/rates/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetRateCard"];
+        /**
+         * Update Rate Card
+         * @description Update Rate Card (PUT /api/rates/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateRateCard"];
         post?: never;
+        /**
+         * Delete Rate Card
+         * @description Delete Rate Card (DELETE /api/rates/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteRateCard"];
         options?: never;
         head?: never;
@@ -539,8 +755,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Time Entries
+         * @description List Time Entries (GET /api/time-entries/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListTimeEntries"];
         put?: never;
+        /**
+         * Create Time Entry
+         * @description Create Time Entry (POST /api/time-entries/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateTimeEntry"];
         delete?: never;
         options?: never;
@@ -555,9 +779,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Time Entry
+         * @description Get Time Entry (GET /api/time-entries/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetTimeEntry"];
+        /**
+         * Update Time Entry
+         * @description Update Time Entry (PUT /api/time-entries/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateTimeEntry"];
         post?: never;
+        /**
+         * Delete Time Entry
+         * @description Delete Time Entry (DELETE /api/time-entries/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteTimeEntry"];
         options?: never;
         head?: never;
@@ -571,6 +807,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Active Timer
+         * @description Get Active Timer (GET /api/time-entries/timer/active). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetActiveTimer"];
         put?: never;
         post?: never;
@@ -589,6 +829,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Start Timer
+         * @description Start Timer (POST /api/time-entries/timer/start). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["StartTimer"];
         delete?: never;
         options?: never;
@@ -605,6 +849,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Stop Timer
+         * @description Stop Timer (POST /api/time-entries/timer/stop). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["StopTimer"];
         delete?: never;
         options?: never;
@@ -621,6 +869,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Upload Attachment
+         * @description Upload Attachment (POST /api/attachments/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["UploadAttachment"];
         delete?: never;
         options?: never;
@@ -635,9 +887,17 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Attachment
+         * @description Get Attachment (GET /api/attachments/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetAttachment"];
         put?: never;
         post?: never;
+        /**
+         * Delete Attachment
+         * @description Delete Attachment (DELETE /api/attachments/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteAttachment"];
         options?: never;
         head?: never;
@@ -651,6 +911,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Download Attachment
+         * @description Download Attachment (GET /api/attachments/{id:guid}/download). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["DownloadAttachment"];
         put?: never;
         post?: never;
@@ -667,8 +931,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Expenses
+         * @description List Expenses (GET /api/expenses/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListExpenses"];
         put?: never;
+        /**
+         * Create Expense
+         * @description Create Expense (POST /api/expenses/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateExpense"];
         delete?: never;
         options?: never;
@@ -683,9 +955,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Expense
+         * @description Get Expense (GET /api/expenses/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetExpense"];
+        /**
+         * Update Expense
+         * @description Update Expense (PUT /api/expenses/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateExpense"];
         post?: never;
+        /**
+         * Delete Expense
+         * @description Delete Expense (DELETE /api/expenses/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteExpense"];
         options?: never;
         head?: never;
@@ -701,6 +985,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Upload Expense Receipt
+         * @description Upload Expense Receipt (POST /api/expenses/{id:guid}/receipt). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["UploadExpenseReceipt"];
         delete?: never;
         options?: never;
@@ -715,8 +1003,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Invoices
+         * @description List Invoices (GET /api/invoices/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListInvoices"];
         put?: never;
+        /**
+         * Create Draft Invoice
+         * @description Create Draft Invoice (POST /api/invoices/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["CreateDraftInvoice"];
         delete?: never;
         options?: never;
@@ -731,9 +1027,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Invoice
+         * @description Get Invoice (GET /api/invoices/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetInvoice"];
+        /**
+         * Update Draft Invoice
+         * @description Update Draft Invoice (PUT /api/invoices/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         put: operations["UpdateDraftInvoice"];
         post?: never;
+        /**
+         * Delete Draft Invoice
+         * @description Delete Draft Invoice (DELETE /api/invoices/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         delete: operations["DeleteDraftInvoice"];
         options?: never;
         head?: never;
@@ -749,6 +1057,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Finalize Invoice
+         * @description Finalize Invoice (POST /api/invoices/{id:guid}/finalize). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["FinalizeInvoice"];
         delete?: never;
         options?: never;
@@ -765,6 +1077,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Send Invoice
+         * @description Send Invoice (POST /api/invoices/{id:guid}/send). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["SendInvoice"];
         delete?: never;
         options?: never;
@@ -781,6 +1097,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * Void Invoice
+         * @description Void Invoice (POST /api/invoices/{id:guid}/void). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: operations["VoidInvoice"];
         delete?: never;
         options?: never;
@@ -795,6 +1115,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Download Invoice Pdf
+         * @description Download Invoice Pdf (GET /api/invoices/{id:guid}/pdf). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["DownloadInvoicePdf"];
         put?: never;
         post?: never;
@@ -811,6 +1135,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/payments/
+         * @description GET /api/payments/ (GET /api/payments/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: {
@@ -882,6 +1210,10 @@ export interface paths {
             };
         };
         put?: never;
+        /**
+         * POST /api/payments/
+         * @description POST /api/payments/ (POST /api/payments/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -967,6 +1299,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/payments/open-invoices
+         * @description GET /api/payments/open-invoices (GET /api/payments/open-invoices). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: {
@@ -1052,6 +1388,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/payments/{id:guid}
+         * @description GET /api/payments/{id:guid} (GET /api/payments/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -1139,6 +1479,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * POST /api/payments/{id:guid}/allocations
+         * @description POST /api/payments/{id:guid}/allocations (POST /api/payments/{id:guid}/allocations). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -1228,6 +1572,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * POST /api/payments/{id:guid}/allocations/{allocationId:guid}/reverse
+         * @description POST /api/payments/{id:guid}/allocations/{allocationId:guid}/reverse (POST /api/payments/{id:guid}/allocations/{allocationId:guid}/reverse). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -1316,6 +1664,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/reports/dashboard
+         * @description GET /api/reports/dashboard (GET /api/reports/dashboard). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -1399,6 +1751,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/reports/wip
+         * @description GET /api/reports/wip (GET /api/reports/wip). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -1482,6 +1838,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/reports/ar-aging
+         * @description GET /api/reports/ar-aging (GET /api/reports/ar-aging). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: {
@@ -1567,6 +1927,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/reports/billed-vs-collected
+         * @description GET /api/reports/billed-vs-collected (GET /api/reports/billed-vs-collected). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: {
@@ -1652,6 +2016,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * GET /api/reports/lead-funnel
+         * @description GET /api/reports/lead-funnel (GET /api/reports/lead-funnel). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -1735,6 +2103,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Audit Entries
+         * @description List Audit Entries (GET /api/audit/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListAuditEntries"];
         put?: never;
         post?: never;
@@ -1751,6 +2123,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List Demo Outbox
+         * @description List Demo Outbox (GET /api/demo/outbox/). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["ListDemoOutbox"];
         put?: never;
         post?: never;
@@ -1767,6 +2143,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Demo Outbox Message
+         * @description Get Demo Outbox Message (GET /api/demo/outbox/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetDemoOutboxMessage"];
         put?: never;
         post?: never;
@@ -1783,6 +2163,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get Public Invoice
+         * @description Get Public Invoice (GET /api/public/invoices/{token}). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["GetPublicInvoice"];
         put?: never;
         post?: never;
@@ -1799,6 +2183,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Download Public Invoice Pdf
+         * @description Download Public Invoice Pdf (GET /api/public/invoices/{token}/pdf). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["DownloadPublicInvoicePdf"];
         put?: never;
         post?: never;
@@ -1815,6 +2203,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Download Public Invoice Logo
+         * @description Download Public Invoice Logo (GET /api/public/invoices/{token}/logo). Returns structured JSON or RFC 9457 application/problem+json on error.
+         */
         get: operations["DownloadPublicInvoiceLogo"];
         put?: never;
         post?: never;

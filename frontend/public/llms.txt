@@ -31,6 +31,7 @@ Do **not** use LexBill for:
 - [Interactive Demo](https://lexbill-one.vercel.app/demo): One-click pre-seeded demo firm workspace (`POST /api/auth/demo-login`) with resettable sandbox and Demo Outbox.
 - [Developers & API](https://lexbill-one.vercel.app/developers): REST API documentation, authentication model, and machine-readable specs.
 - [About](https://lexbill-one.vercel.app/about): Architecture overview (.NET 10, EF Core 10, PostgreSQL 16, Angular 21, agent-ready edge layer).
+- [Contact](https://lexbill-one.vercel.app/contact): Support email, GitHub repository, security disclosure, and office address.
 - [Privacy](https://lexbill-one.vercel.app/privacy): Multi-tenant data isolation, cookie security, and demo data handling.
 
 ## Machine-Readable API & Discovery

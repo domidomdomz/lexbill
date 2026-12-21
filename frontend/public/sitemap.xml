@@ -21,6 +21,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lexbill-one.vercel.app/contact</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://lexbill-one.vercel.app/privacy</loc>
     <priority>0.5</priority>
   </url>

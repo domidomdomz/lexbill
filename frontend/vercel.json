@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/(features|demo|developers|about|privacy)?",
+      "source": "/(features|demo|developers|about|contact|privacy)?",
       "headers": [
         {
           "key": "Vary",

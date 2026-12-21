@@ -35,6 +35,20 @@ public static class OpenApiEnrichment
 
         options.AddOperationTransformer((operation, context, _) =>
         {
+            var path = context.Description.RelativePath ?? string.Empty;
+            var httpMethod = context.Description.HttpMethod ?? "GET";
+
+            if (string.IsNullOrWhiteSpace(operation.Summary))
+            {
+                operation.Summary = HumanizeOperation(operation.OperationId, httpMethod, path);
+            }
+
+            if (string.IsNullOrWhiteSpace(operation.Description))
+            {
+                operation.Description = $"{operation.Summary} ({httpMethod} /{path.TrimStart('/')}). " +
+                    "Returns structured JSON or RFC 9457 application/problem+json on error.";
+            }
+
             operation.Parameters ??= [];
             var hasVersionHeader = operation.Parameters.Any(p =>
                 string.Equals(p.Name, "X-API-Version", StringComparison.OrdinalIgnoreCase));
@@ -56,7 +70,6 @@ public static class OpenApiEnrichment
             }
 
             operation.Responses ??= new OpenApiResponses();
-            var path = context.Description.RelativePath ?? string.Empty;
             var isHealth = path.StartsWith("api/health", StringComparison.OrdinalIgnoreCase);
             var isBinary = path.EndsWith("/pdf", StringComparison.OrdinalIgnoreCase) ||
                            path.Contains("attachments/", StringComparison.OrdinalIgnoreCase);
@@ -164,4 +177,15 @@ public static class OpenApiEnrichment
         Description = "Structured JSON payload returned by the endpoint.",
         AdditionalPropertiesAllowed = true,
     };
+
+    private static string HumanizeOperation(string? operationId, string httpMethod, string relativePath)
+    {
+        if (!string.IsNullOrWhiteSpace(operationId))
+        {
+            var words = System.Text.RegularExpressions.Regex.Replace(operationId, "([a-z0-9])([A-Z])", "$1 $2");
+            return words.Replace('_', ' ').Trim();
+        }
+
+        return $"{httpMethod} /{relativePath.TrimStart('/')}";
+    }
 }

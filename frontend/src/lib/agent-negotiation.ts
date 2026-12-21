@@ -120,6 +120,22 @@ LexBill is a portfolio-grade, mobile-first Law Firm CRM & Billing application de
 - [Privacy](${SITE_ORIGIN}/privacy)
 `,
   },
+  '/contact': {
+    path: '/contact',
+    title: 'Contact — LexBill',
+    body: `# Contact LexBill
+
+## Support & General Inquiries
+- **Email:** support@lexbill.dev
+- **GitHub:** https://github.com/domidomdomz/lexbill
+- **Address:** 548 Market St, San Francisco, CA 94104, US
+
+## Links
+- [Home](${SITE_ORIGIN}/)
+- [About](${SITE_ORIGIN}/about)
+- [Developers & API](${SITE_ORIGIN}/developers)
+`,
+  },
   '/privacy': {
     path: '/privacy',
     title: 'Privacy Policy — LexBill',

@@ -16,6 +16,8 @@
         "tags": [
           "LexBill.Api"
         ],
+        "summary": "Get Health",
+        "description": "Get Health (GET /api/health). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetHealth",
         "parameters": [
           {
@@ -100,6 +102,8 @@
         "tags": [
           "LexBill.Api"
         ],
+        "summary": "Get Health Ready",
+        "description": "Get Health Ready (GET /api/health/ready). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetHealthReady",
         "parameters": [
           {
@@ -185,6 +189,8 @@
           "Leads",
           "Matters"
         ],
+        "summary": "Convert Lead To Matter",
+        "description": "Convert Lead To Matter (POST /api/leads/{id:guid}/convert). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ConvertLeadToMatter",
         "parameters": [
           {
@@ -288,6 +294,8 @@
         "tags": [
           "Demo"
         ],
+        "summary": "Reset Demo Firm",
+        "description": "Reset Demo Firm (POST /api/demo/reset). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ResetDemoFirm",
         "parameters": [
           {
@@ -372,6 +380,8 @@
         "tags": [
           "Demo"
         ],
+        "summary": "Get Public Demo Summary",
+        "description": "Get Public Demo Summary (GET /api/public/demo-summary). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetPublicDemoSummary",
         "parameters": [
           {
@@ -456,6 +466,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Register Firm",
+        "description": "Register Firm (POST /api/auth/register-firm). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "RegisterFirm",
         "parameters": [
           {
@@ -550,6 +562,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Login",
+        "description": "Login (POST /api/auth/login). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "Login",
         "parameters": [
           {
@@ -644,6 +658,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Demo Login",
+        "description": "Demo Login (POST /api/auth/demo-login). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DemoLogin",
         "parameters": [
           {
@@ -738,6 +754,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Refresh",
+        "description": "Refresh (POST /api/auth/refresh). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "Refresh",
         "parameters": [
           {
@@ -822,6 +840,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Logout",
+        "description": "Logout (POST /api/auth/logout). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "Logout",
         "parameters": [
           {
@@ -906,6 +926,8 @@
         "tags": [
           "Auth"
         ],
+        "summary": "Get Current User",
+        "description": "Get Current User (GET /api/auth/me). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetCurrentUser",
         "parameters": [
           {
@@ -990,6 +1012,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Get Firm Settings",
+        "description": "Get Firm Settings (GET /api/firm/settings). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetFirmSettings",
         "parameters": [
           {
@@ -1072,6 +1096,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Update Firm Settings",
+        "description": "Update Firm Settings (PUT /api/firm/settings). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateFirmSettings",
         "parameters": [
           {
@@ -1166,6 +1192,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "List Practice Areas",
+        "description": "List Practice Areas (GET /api/firm/practice-areas). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListPracticeAreas",
         "parameters": [
           {
@@ -1248,6 +1276,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Create Practice Area",
+        "description": "Create Practice Area (POST /api/firm/practice-areas). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreatePracticeArea",
         "parameters": [
           {
@@ -1342,6 +1372,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Update Practice Area",
+        "description": "Update Practice Area (PUT /api/firm/practice-areas/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdatePracticeArea",
         "parameters": [
           {
@@ -1443,6 +1475,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Delete Practice Area",
+        "description": "Delete Practice Area (DELETE /api/firm/practice-areas/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeletePracticeArea",
         "parameters": [
           {
@@ -1536,6 +1570,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "List Lead Stages",
+        "description": "List Lead Stages (GET /api/firm/lead-stages). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListLeadStages",
         "parameters": [
           {
@@ -1618,6 +1654,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Create Lead Stage",
+        "description": "Create Lead Stage (POST /api/firm/lead-stages). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateLeadStage",
         "parameters": [
           {
@@ -1712,6 +1750,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Update Lead Stage",
+        "description": "Update Lead Stage (PUT /api/firm/lead-stages/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateLeadStage",
         "parameters": [
           {
@@ -1813,6 +1853,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Delete Lead Stage",
+        "description": "Delete Lead Stage (DELETE /api/firm/lead-stages/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteLeadStage",
         "parameters": [
           {
@@ -1906,6 +1948,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "List Firm Users",
+        "description": "List Firm Users (GET /api/firm/users). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListFirmUsers",
         "parameters": [
           {
@@ -1988,6 +2032,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Create Firm User",
+        "description": "Create Firm User (POST /api/firm/users). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateFirmUser",
         "parameters": [
           {
@@ -2082,6 +2128,8 @@
         "tags": [
           "FirmSettings"
         ],
+        "summary": "Update Firm User",
+        "description": "Update Firm User (PATCH /api/firm/users/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateFirmUser",
         "parameters": [
           {
@@ -2185,6 +2233,8 @@
         "tags": [
           "Contacts"
         ],
+        "summary": "List Contacts",
+        "description": "List Contacts (GET /api/contacts/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListContacts",
         "parameters": [
           {
@@ -2307,6 +2357,8 @@
         "tags": [
           "Contacts"
         ],
+        "summary": "Create Contact",
+        "description": "Create Contact (POST /api/contacts/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateContact",
         "parameters": [
           {
@@ -2401,6 +2453,8 @@
         "tags": [
           "Contacts"
         ],
+        "summary": "Get Contact",
+        "description": "Get Contact (GET /api/contacts/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetContact",
         "parameters": [
           {
@@ -2492,6 +2546,8 @@
         "tags": [
           "Contacts"
         ],
+        "summary": "Update Contact",
+        "description": "Update Contact (PUT /api/contacts/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateContact",
         "parameters": [
           {
@@ -2593,6 +2649,8 @@
         "tags": [
           "Contacts"
         ],
+        "summary": "Delete Contact",
+        "description": "Delete Contact (DELETE /api/contacts/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteContact",
         "parameters": [
           {
@@ -2686,6 +2744,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "List Leads",
+        "description": "List Leads (GET /api/leads/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListLeads",
         "parameters": [
           {
@@ -2817,6 +2877,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "Create Lead",
+        "description": "Create Lead (POST /api/leads/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateLead",
         "parameters": [
           {
@@ -2911,6 +2973,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "Get Lead",
+        "description": "Get Lead (GET /api/leads/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetLead",
         "parameters": [
           {
@@ -3002,6 +3066,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "Update Lead",
+        "description": "Update Lead (PUT /api/leads/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateLead",
         "parameters": [
           {
@@ -3103,6 +3169,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "Delete Lead",
+        "description": "Delete Lead (DELETE /api/leads/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteLead",
         "parameters": [
           {
@@ -3196,6 +3264,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "Move Lead Stage",
+        "description": "Move Lead Stage (PATCH /api/leads/{id:guid}/stage). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "MoveLeadStage",
         "parameters": [
           {
@@ -3299,6 +3369,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "List Lead Notes",
+        "description": "List Lead Notes (GET /api/leads/{id:guid}/notes). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListLeadNotes",
         "parameters": [
           {
@@ -3390,6 +3462,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "Create Lead Note",
+        "description": "Create Lead Note (POST /api/leads/{id:guid}/notes). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateLeadNote",
         "parameters": [
           {
@@ -3493,6 +3567,8 @@
         "tags": [
           "Leads"
         ],
+        "summary": "Delete Lead Note",
+        "description": "Delete Lead Note (DELETE /api/leads/{id:guid}/notes/{noteId:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteLeadNote",
         "parameters": [
           {
@@ -3595,6 +3671,8 @@
         "tags": [
           "Conflicts"
         ],
+        "summary": "Search Conflicts",
+        "description": "Search Conflicts (GET /api/conflicts/search). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "SearchConflicts",
         "parameters": [
           {
@@ -3686,6 +3764,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "List Matters",
+        "description": "List Matters (GET /api/matters/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListMatters",
         "parameters": [
           {
@@ -3832,6 +3912,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "Create Matter",
+        "description": "Create Matter (POST /api/matters/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateMatter",
         "parameters": [
           {
@@ -3926,6 +4008,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "Get Matter",
+        "description": "Get Matter (GET /api/matters/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetMatter",
         "parameters": [
           {
@@ -4017,6 +4101,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "Update Matter",
+        "description": "Update Matter (PUT /api/matters/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateMatter",
         "parameters": [
           {
@@ -4118,6 +4204,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "Delete Matter",
+        "description": "Delete Matter (DELETE /api/matters/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteMatter",
         "parameters": [
           {
@@ -4211,6 +4299,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "List Matter Parties",
+        "description": "List Matter Parties (GET /api/matters/{id:guid}/parties). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListMatterParties",
         "parameters": [
           {
@@ -4302,6 +4392,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "Create Matter Party",
+        "description": "Create Matter Party (POST /api/matters/{id:guid}/parties). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateMatterParty",
         "parameters": [
           {
@@ -4405,6 +4497,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "Update Matter Party",
+        "description": "Update Matter Party (PUT /api/matters/{id:guid}/parties/{partyId:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateMatterParty",
         "parameters": [
           {
@@ -4515,6 +4609,8 @@
         "tags": [
           "Matters"
         ],
+        "summary": "Delete Matter Party",
+        "description": "Delete Matter Party (DELETE /api/matters/{id:guid}/parties/{partyId:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteMatterParty",
         "parameters": [
           {
@@ -4617,6 +4713,8 @@
         "tags": [
           "Rates"
         ],
+        "summary": "List Rate Cards",
+        "description": "List Rate Cards (GET /api/rates/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListRateCards",
         "parameters": [
           {
@@ -4730,6 +4828,8 @@
         "tags": [
           "Rates"
         ],
+        "summary": "Create Rate Card",
+        "description": "Create Rate Card (POST /api/rates/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateRateCard",
         "parameters": [
           {
@@ -4824,6 +4924,8 @@
         "tags": [
           "Rates"
         ],
+        "summary": "Resolve Effective Rate",
+        "description": "Resolve Effective Rate (GET /api/rates/effective). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ResolveEffectiveRate",
         "parameters": [
           {
@@ -4933,6 +5035,8 @@
         "tags": [
           "Rates"
         ],
+        "summary": "Get Rate Card",
+        "description": "Get Rate Card (GET /api/rates/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetRateCard",
         "parameters": [
           {
@@ -5024,6 +5128,8 @@
         "tags": [
           "Rates"
         ],
+        "summary": "Update Rate Card",
+        "description": "Update Rate Card (PUT /api/rates/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateRateCard",
         "parameters": [
           {
@@ -5125,6 +5231,8 @@
         "tags": [
           "Rates"
         ],
+        "summary": "Delete Rate Card",
+        "description": "Delete Rate Card (DELETE /api/rates/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteRateCard",
         "parameters": [
           {
@@ -5218,6 +5326,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "List Time Entries",
+        "description": "List Time Entries (GET /api/time-entries/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListTimeEntries",
         "parameters": [
           {
@@ -5346,6 +5456,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "Create Time Entry",
+        "description": "Create Time Entry (POST /api/time-entries/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateTimeEntry",
         "parameters": [
           {
@@ -5440,6 +5552,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "Get Time Entry",
+        "description": "Get Time Entry (GET /api/time-entries/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetTimeEntry",
         "parameters": [
           {
@@ -5531,6 +5645,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "Update Time Entry",
+        "description": "Update Time Entry (PUT /api/time-entries/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateTimeEntry",
         "parameters": [
           {
@@ -5632,6 +5748,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "Delete Time Entry",
+        "description": "Delete Time Entry (DELETE /api/time-entries/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteTimeEntry",
         "parameters": [
           {
@@ -5725,6 +5843,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "Get Active Timer",
+        "description": "Get Active Timer (GET /api/time-entries/timer/active). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetActiveTimer",
         "parameters": [
           {
@@ -5809,6 +5929,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "Start Timer",
+        "description": "Start Timer (POST /api/time-entries/timer/start). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "StartTimer",
         "parameters": [
           {
@@ -5903,6 +6025,8 @@
         "tags": [
           "TimeEntries"
         ],
+        "summary": "Stop Timer",
+        "description": "Stop Timer (POST /api/time-entries/timer/stop). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "StopTimer",
         "parameters": [
           {
@@ -6003,6 +6127,8 @@
         "tags": [
           "Attachments"
         ],
+        "summary": "Upload Attachment",
+        "description": "Upload Attachment (POST /api/attachments/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UploadAttachment",
         "parameters": [
           {
@@ -6103,6 +6229,8 @@
         "tags": [
           "Attachments"
         ],
+        "summary": "Get Attachment",
+        "description": "Get Attachment (GET /api/attachments/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetAttachment",
         "parameters": [
           {
@@ -6195,6 +6323,8 @@
         "tags": [
           "Attachments"
         ],
+        "summary": "Delete Attachment",
+        "description": "Delete Attachment (DELETE /api/attachments/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteAttachment",
         "parameters": [
           {
@@ -6289,6 +6419,8 @@
         "tags": [
           "Attachments"
         ],
+        "summary": "Download Attachment",
+        "description": "Download Attachment (GET /api/attachments/{id:guid}/download). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DownloadAttachment",
         "parameters": [
           {
@@ -6383,6 +6515,8 @@
         "tags": [
           "Expenses"
         ],
+        "summary": "List Expenses",
+        "description": "List Expenses (GET /api/expenses/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListExpenses",
         "parameters": [
           {
@@ -6511,6 +6645,8 @@
         "tags": [
           "Expenses"
         ],
+        "summary": "Create Expense",
+        "description": "Create Expense (POST /api/expenses/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateExpense",
         "parameters": [
           {
@@ -6605,6 +6741,8 @@
         "tags": [
           "Expenses"
         ],
+        "summary": "Get Expense",
+        "description": "Get Expense (GET /api/expenses/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetExpense",
         "parameters": [
           {
@@ -6696,6 +6834,8 @@
         "tags": [
           "Expenses"
         ],
+        "summary": "Update Expense",
+        "description": "Update Expense (PUT /api/expenses/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateExpense",
         "parameters": [
           {
@@ -6797,6 +6937,8 @@
         "tags": [
           "Expenses"
         ],
+        "summary": "Delete Expense",
+        "description": "Delete Expense (DELETE /api/expenses/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteExpense",
         "parameters": [
           {
@@ -6890,6 +7032,8 @@
         "tags": [
           "Expenses"
         ],
+        "summary": "Upload Expense Receipt",
+        "description": "Upload Expense Receipt (POST /api/expenses/{id:guid}/receipt). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UploadExpenseReceipt",
         "parameters": [
           {
@@ -6998,6 +7142,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "List Invoices",
+        "description": "List Invoices (GET /api/invoices/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListInvoices",
         "parameters": [
           {
@@ -7119,6 +7265,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Create Draft Invoice",
+        "description": "Create Draft Invoice (POST /api/invoices/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "CreateDraftInvoice",
         "parameters": [
           {
@@ -7213,6 +7361,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Get Invoice",
+        "description": "Get Invoice (GET /api/invoices/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetInvoice",
         "parameters": [
           {
@@ -7304,6 +7454,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Update Draft Invoice",
+        "description": "Update Draft Invoice (PUT /api/invoices/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "UpdateDraftInvoice",
         "parameters": [
           {
@@ -7405,6 +7557,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Delete Draft Invoice",
+        "description": "Delete Draft Invoice (DELETE /api/invoices/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DeleteDraftInvoice",
         "parameters": [
           {
@@ -7498,6 +7652,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Finalize Invoice",
+        "description": "Finalize Invoice (POST /api/invoices/{id:guid}/finalize). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "FinalizeInvoice",
         "parameters": [
           {
@@ -7591,6 +7747,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Send Invoice",
+        "description": "Send Invoice (POST /api/invoices/{id:guid}/send). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "SendInvoice",
         "parameters": [
           {
@@ -7700,6 +7858,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Void Invoice",
+        "description": "Void Invoice (POST /api/invoices/{id:guid}/void). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "VoidInvoice",
         "parameters": [
           {
@@ -7809,6 +7969,8 @@
         "tags": [
           "Invoices"
         ],
+        "summary": "Download Invoice Pdf",
+        "description": "Download Invoice Pdf (GET /api/invoices/{id:guid}/pdf). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DownloadInvoicePdf",
         "parameters": [
           {
@@ -7903,6 +8065,8 @@
         "tags": [
           "Payments"
         ],
+        "summary": "GET /api/payments/",
+        "description": "GET /api/payments/ (GET /api/payments/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "clientContactId",
@@ -7992,6 +8156,8 @@
         "tags": [
           "Payments"
         ],
+        "summary": "POST /api/payments/",
+        "description": "POST /api/payments/ (POST /api/payments/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "X-API-Version",
@@ -8085,6 +8251,8 @@
         "tags": [
           "Payments"
         ],
+        "summary": "GET /api/payments/open-invoices",
+        "description": "GET /api/payments/open-invoices (GET /api/payments/open-invoices). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "clientContactId",
@@ -8176,6 +8344,8 @@
         "tags": [
           "Payments"
         ],
+        "summary": "GET /api/payments/{id:guid}",
+        "description": "GET /api/payments/{id:guid} (GET /api/payments/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "id",
@@ -8268,6 +8438,8 @@
         "tags": [
           "Payments"
         ],
+        "summary": "POST /api/payments/{id:guid}/allocations",
+        "description": "POST /api/payments/{id:guid}/allocations (POST /api/payments/{id:guid}/allocations). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "id",
@@ -8370,6 +8542,8 @@
         "tags": [
           "Payments"
         ],
+        "summary": "POST /api/payments/{id:guid}/allocations/{allocationId:guid}/reverse",
+        "description": "POST /api/payments/{id:guid}/allocations/{allocationId:guid}/reverse (POST /api/payments/{id:guid}/allocations/{allocationId:guid}/reverse). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "id",
@@ -8487,6 +8661,8 @@
         "tags": [
           "Reports"
         ],
+        "summary": "GET /api/reports/dashboard",
+        "description": "GET /api/reports/dashboard (GET /api/reports/dashboard). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "X-API-Version",
@@ -8570,6 +8746,8 @@
         "tags": [
           "Reports"
         ],
+        "summary": "GET /api/reports/wip",
+        "description": "GET /api/reports/wip (GET /api/reports/wip). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "X-API-Version",
@@ -8653,6 +8831,8 @@
         "tags": [
           "Reports"
         ],
+        "summary": "GET /api/reports/ar-aging",
+        "description": "GET /api/reports/ar-aging (GET /api/reports/ar-aging). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "asOf",
@@ -8744,6 +8924,8 @@
         "tags": [
           "Reports"
         ],
+        "summary": "GET /api/reports/billed-vs-collected",
+        "description": "GET /api/reports/billed-vs-collected (GET /api/reports/billed-vs-collected). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "months",
@@ -8839,6 +9021,8 @@
         "tags": [
           "Reports"
         ],
+        "summary": "GET /api/reports/lead-funnel",
+        "description": "GET /api/reports/lead-funnel (GET /api/reports/lead-funnel). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "parameters": [
           {
             "name": "X-API-Version",
@@ -8922,6 +9106,8 @@
         "tags": [
           "Audit"
         ],
+        "summary": "List Audit Entries",
+        "description": "List Audit Entries (GET /api/audit/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListAuditEntries",
         "parameters": [
           {
@@ -9085,6 +9271,8 @@
         "tags": [
           "Demo"
         ],
+        "summary": "List Demo Outbox",
+        "description": "List Demo Outbox (GET /api/demo/outbox/). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "ListDemoOutbox",
         "parameters": [
           {
@@ -9169,6 +9357,8 @@
         "tags": [
           "Demo"
         ],
+        "summary": "Get Demo Outbox Message",
+        "description": "Get Demo Outbox Message (GET /api/demo/outbox/{id:guid}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetDemoOutboxMessage",
         "parameters": [
           {
@@ -9262,6 +9452,8 @@
         "tags": [
           "ClientPortal"
         ],
+        "summary": "Get Public Invoice",
+        "description": "Get Public Invoice (GET /api/public/invoices/{token}). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "GetPublicInvoice",
         "parameters": [
           {
@@ -9354,6 +9546,8 @@
         "tags": [
           "ClientPortal"
         ],
+        "summary": "Download Public Invoice Pdf",
+        "description": "Download Public Invoice Pdf (GET /api/public/invoices/{token}/pdf). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DownloadPublicInvoicePdf",
         "parameters": [
           {
@@ -9447,6 +9641,8 @@
         "tags": [
           "ClientPortal"
         ],
+        "summary": "Download Public Invoice Logo",
+        "description": "Download Public Invoice Logo (GET /api/public/invoices/{token}/logo). Returns structured JSON or RFC 9457 application/problem+json on error.",
         "operationId": "DownloadPublicInvoiceLogo",
         "parameters": [
           {

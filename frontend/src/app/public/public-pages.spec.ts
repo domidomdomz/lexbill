@@ -7,6 +7,7 @@ import { provideRouter } from '@angular/router';
 import { describe, expect, it } from 'vitest';
 import { routes } from '../app.routes';
 import { AboutComponent } from './about/about.component';
+import { ContactComponent } from './contact/contact.component';
 import { DemoComponent } from './demo/demo.component';
 import { DevelopersComponent } from './developers/developers.component';
 import { FeaturesComponent } from './features/features.component';
@@ -29,6 +30,7 @@ const PUBLIC_PAGES: PublicPageCase[] = [
     expectedCanonical: 'https://lexbill-one.vercel.app/developers',
   },
   { name: 'About (/about)', component: AboutComponent, expectedCanonical: 'https://lexbill-one.vercel.app/about' },
+  { name: 'Contact (/contact)', component: ContactComponent, expectedCanonical: 'https://lexbill-one.vercel.app/contact' },
   { name: 'Privacy (/privacy)', component: PrivacyComponent, expectedCanonical: 'https://lexbill-one.vercel.app/privacy' },
 ];
 
