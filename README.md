@@ -113,24 +113,25 @@ LexBill is designed to run on **$0 free-tier platforms**:
 
 2. **Object Storage (Cloudflare R2)**
    - Create an R2 bucket (e.g. `lexbill-uploads`) and an S3-compatible API token.
-   - Configure `Storage__Provider=S3`, `Storage__Endpoint`, `Storage__BucketName`, `Storage__AccessKey`, and `Storage__SecretKey`.
+   - Configure `Storage__Provider=S3`, `Storage__S3Endpoint`, `Storage__S3Bucket`, `Storage__S3Region=auto`, `Storage__S3AccessKeyId`, `Storage__S3SecretAccessKey`, and `Storage__S3ForcePathStyle=true`.
 
 3. **Email Delivery (Resend)**
-   - Verify a sender domain (or use Resend's sandbox for testing) and set `Email__Provider=Resend`, `Email__ResendApiKey`, and `Email__FromAddress`.
+   - Verify a sender domain (or use Resend's sandbox for testing) and set `Email__Provider=Resend`, `Email__Resend__ApiKey`, `Email__FromEmail`, `Email__FromName`, and `Email__PublicBaseUrl` (your Vercel HTTPS URL, used for `/i/:token` invoice links).
    - The public Demo Firm always routes emails to the in-app **Demo Outbox** instead of sending external emails.
 
 4. **Backend API (Koyeb / Cloud Run / Render)**
    - Deploy directly from `backend/Dockerfile` (build context: `backend/`).
    - Set environment variables:
-     - `ConnectionStrings__DefaultConnection`
+     - `ConnectionStrings__DefaultConnection` (Neon pooled PostgreSQL connection string with `SSL Mode=Require`)
      - `Jwt__Issuer`, `Jwt__Audience`, `Jwt__SigningKey` (32+ char random secret)
-     - `Storage__*` and `Email__*`
-     - `Demo__ResetSecret` (for scheduled demo resets)
+     - `Cors__AllowedOrigins__0` (your exact Vercel HTTPS origin, e.g. `https://lexbill.vercel.app`, required by `CsrfOriginMiddleware` for proxied mutating requests)
+     - `Storage__*` and `Email__*` (exact keys listed above)
+     - `Demo__ResetSecret` (optional, for scheduled demo resets)
      - `Sentry__Dsn` (optional; enables `Sentry.AspNetCore` when set)
    - Verify `GET /api/health` and `GET /api/health/ready` return `200 OK`.
 
 5. **Frontend (Vercel)**
    - Connect the repository with Root Directory set to `frontend`.
-   - Update `frontend/vercel.json` `/api/:path*` destination to your deployed backend URL.
+   - Update `frontend/vercel.json` `/api/:path*` destination to your deployed backend URL (and if deploying on a custom or `*.vercel.app` domain other than `https://lexbill.app`, update `SITE_ORIGIN` and `frontend/public/{llms.txt,sitemap.xml,robots.txt,.well-known/api-catalog}` to match).
    - Optionally add `<meta name="sentry-dsn" content="https://..." />` in `frontend/src/index.html` to enable frontend Sentry error reporting.
    - Free-tier cold starts are handled gracefully by `coldStartInterceptor`, which shows a non-intrusive waking-up banner whenever `/api/*` requests take longer than 2.5 seconds.
