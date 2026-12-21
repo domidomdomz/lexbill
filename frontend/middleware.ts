@@ -1,4 +1,4 @@
-import { handleAgentRequest, isPublicMarkdownRoute } from './src/lib/agent-negotiation';
+import { handleAgentRequest } from './src/lib/agent-negotiation';
 
 export const config = {
   matcher: [
@@ -6,21 +6,9 @@ export const config = {
   ],
 };
 
+// Returns a negotiated response (markdown, 406, or 404) when one applies;
+// otherwise returns undefined so the request continues to the static Angular app.
+// `Vary: Accept` for public routes is set via vercel.json headers.
 export default function middleware(request: Request): Response | undefined {
-  const response = handleAgentRequest(request);
-  if (response) {
-    return response;
-  }
-
-  const url = new URL(request.url);
-  if (isPublicMarkdownRoute(url.pathname)) {
-    return new Response(null, {
-      headers: {
-        'x-middleware-next': '1',
-        Vary: 'Accept',
-      },
-    });
-  }
-
-  return undefined;
+  return handleAgentRequest(request) ?? undefined;
 }
