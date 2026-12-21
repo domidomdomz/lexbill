@@ -106,6 +106,15 @@ export class AuthService {
     return user;
   }
 
+  async demoLogin(role: 'FirmAdmin' | 'Attorney' | 'Billing'): Promise<AuthUser> {
+    const user = await firstValueFrom(
+      this.http.post<AuthUser>('/api/auth/demo-login', { role }, { withCredentials: true }),
+    );
+    this.userSignal.set(user);
+    this.initializedSignal.set(true);
+    return user;
+  }
+
   async registerFirm(payload: RegisterFirmPayload): Promise<AuthUser> {
     const user = await firstValueFrom(
       this.http.post<AuthUser>('/api/auth/register-firm', payload, { withCredentials: true }),

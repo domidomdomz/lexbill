@@ -1,12 +1,22 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/auth/auth.guard';
-import { HomeComponent } from './public/home.component';
+import { AboutComponent } from './public/about/about.component';
+import { DemoComponent } from './public/demo/demo.component';
+import { DevelopersComponent } from './public/developers/developers.component';
+import { FeaturesComponent } from './public/features/features.component';
+import { HomeComponent } from './public/home/home.component';
+import { PrivacyComponent } from './public/privacy/privacy.component';
 import { LoginComponent } from './workspace/auth/login.component';
 import { RegisterFirmComponent } from './workspace/auth/register-firm.component';
 import { WorkspaceShellComponent } from './workspace/layout/workspace-shell.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
+  { path: 'features', component: FeaturesComponent },
+  { path: 'demo', component: DemoComponent },
+  { path: 'developers', component: DevelopersComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'privacy', component: PrivacyComponent },
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   { path: 'register', component: RegisterFirmComponent, canActivate: [guestGuard] },
   {
