@@ -1,0 +1,21 @@
+# LexBill
+
+> Mobile-first, multi-tenant Law Firm CRM & Billing platform for solo attorneys and boutique law firms. Supports contacts, leads, conflict checks, matters, hierarchical rate cards, time & expense tracking, immutable PDF invoices, tokenized client views (`/i/:token`), payments, WIP/A/R aging reports, and audit logging.
+
+All public showcase pages support `Accept: text/markdown` content negotiation with `Vary: Accept`.
+
+## Public Pages
+
+- [Home](https://lexbill.app/): Overview of LexBill CRM, billing, invoicing, and reporting capabilities.
+- [Features](https://lexbill.app/features): Detailed breakdown of intake, conflict checking, time/expense capture, invoicing, and financials.
+- [Interactive Demo](https://lexbill.app/demo): One-click pre-seeded demo firm workspace (`POST /api/auth/demo-login`) with resettable sandbox and Demo Outbox.
+- [Developers & API](https://lexbill.app/developers): REST API documentation, authentication model, and machine-readable specs.
+- [About](https://lexbill.app/about): Architecture overview (.NET 10, EF Core 10, PostgreSQL 16, Angular 21, agent-ready edge layer).
+- [Privacy](https://lexbill.app/privacy): Multi-tenant data isolation, cookie security, and demo data handling.
+
+## Machine-Readable API & Discovery
+
+- [OpenAPI 3.1 Specification](https://lexbill.app/openapi.json): Complete REST API contract for all LexBill endpoints.
+- [RFC 9727 API Catalog](https://lexbill.app/.well-known/api-catalog): `application/linkset+json` catalog linking the API description, developer docs, and health status.
+- [Sitemap](https://lexbill.app/sitemap.xml): XML sitemap of all prerendered public routes.
+- [Robots](https://lexbill.app/robots.txt): Crawler and agent access rules.

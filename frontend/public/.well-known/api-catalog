@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://lexbill.app/api",
+      "service-desc": [
+        {
+          "href": "https://lexbill.app/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://lexbill.app/developers",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://lexbill.app/api/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
