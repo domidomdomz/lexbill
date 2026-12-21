@@ -1,4 +1,4 @@
-import { handleAgentRequest } from './src/lib/agent-negotiation';
+import { handleAgentRequest } from './src/lib/agent-negotiation.js';
 
 export const config = {
   matcher: [
