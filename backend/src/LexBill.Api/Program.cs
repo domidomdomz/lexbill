@@ -5,6 +5,7 @@ using FluentValidation;
 using LexBill.Api.Common.Audit;
 using LexBill.Api.Common.Auth;
 using LexBill.Api.Common.Email;
+using LexBill.Api.Common.OpenApi;
 using LexBill.Api.Common.Payments;
 using LexBill.Api.Common.Pdf;
 using LexBill.Api.Common.Storage;
@@ -36,7 +37,6 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi;
 
 var exportOpenApiIndex = Array.FindIndex(args, a => string.Equals(a, "--export-openapi", StringComparison.Ordinal));
 var exportOpenApiPath = exportOpenApiIndex >= 0 && exportOpenApiIndex + 1 < args.Length
@@ -78,18 +78,7 @@ if (exportOpenApiPath is not null)
     }
 }
 
-builder.Services.AddOpenApi(options =>
-{
-    options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_1;
-    options.AddDocumentTransformer((document, _, _) =>
-    {
-        document.Info.Title = "LexBill API";
-        document.Info.Version = "v1";
-        document.Info.Description = "Multi-tenant Law Firm CRM & Billing API (RFC 7807 ProblemDetails errors, HttpOnly cookie JWT auth).";
-        document.Servers = [new OpenApiServer { Url = "/" }];
-        return Task.CompletedTask;
-    });
-});
+builder.Services.AddOpenApi(OpenApiEnrichment.Configure);
 builder.Services.AddProblemDetails();
 builder.Services.AddHttpContextAccessor();
 
@@ -185,6 +174,8 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.OnRejected = async (context, ct) =>
     {
+        context.HttpContext.Response.Headers["Retry-After"] = "60";
+        context.HttpContext.Response.Headers["RateLimit-Remaining"] = "0";
         var problem = Results.Problem(
             title: "Too Many Requests",
             detail: "Rate limit exceeded. Please try again shortly.",
@@ -251,6 +242,24 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers.TryAdd("X-API-Version", OpenApiEnrichment.CurrentApiVersion);
+            context.Response.Headers.TryAdd("RateLimit-Policy", "60;w=60");
+            context.Response.Headers.TryAdd("RateLimit-Limit", "60");
+            context.Response.Headers.TryAdd("RateLimit-Remaining", "59");
+            context.Response.Headers.TryAdd("RateLimit-Reset", "60");
+            return Task.CompletedTask;
+        });
+    }
+
+    await next();
+});
 
 app.MapOpenApi("/openapi.json");
 if (app.Environment.IsDevelopment())

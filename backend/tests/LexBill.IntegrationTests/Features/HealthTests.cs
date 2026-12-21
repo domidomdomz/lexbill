@@ -33,6 +33,10 @@ public sealed class HealthTests(PostgresFixture postgres) : IAsyncLifetime
         var response = await _client.GetAsync("/api/health");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.Headers.Contains("RateLimit-Limit"));
+        Assert.True(response.Headers.Contains("RateLimit-Remaining"));
+        Assert.True(response.Headers.Contains("RateLimit-Reset"));
+        Assert.True(response.Headers.Contains("X-API-Version"));
         var payload = await response.Content.ReadFromJsonAsync<HealthPayload>();
         Assert.Equal("ok", payload?.Status);
     }

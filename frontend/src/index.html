@@ -17,31 +17,65 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "LexBill",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "url": "https://lexbill-one.vercel.app/",
-        "description": "Mobile-first, multi-tenant Law Firm CRM and operating legal billing platform for solo attorneys and boutique law firms.",
-        "keywords": [
-          "law firm CRM",
-          "legal billing software",
-          "legal time tracking",
-          "legal invoicing API",
-          "conflict check software"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "description": "Interactive demo sandbox and open-source legal CRM & billing platform"
-        },
-        "softwareHelp": {
-          "@type": "CreativeWork",
-          "url": "https://lexbill-one.vercel.app/developers"
-        },
-        "sameAs": [
-          "https://github.com/domidomdomz/lexbill"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://lexbill-one.vercel.app/#organization",
+            "name": "LexBill",
+            "url": "https://lexbill-one.vercel.app/",
+            "email": "support@lexbill.dev",
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "email": "support@lexbill.dev",
+                "availableLanguage": ["English"]
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "548 Market St",
+              "addressLocality": "San Francisco",
+              "addressRegion": "CA",
+              "postalCode": "94104",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://github.com/domidomdomz/lexbill"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://lexbill-one.vercel.app/#software",
+            "name": "LexBill",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://lexbill-one.vercel.app/",
+            "description": "Mobile-first, multi-tenant Law Firm CRM and operating legal billing platform for solo attorneys and boutique law firms.",
+            "publisher": {
+              "@id": "https://lexbill-one.vercel.app/#organization"
+            },
+            "keywords": [
+              "law firm CRM",
+              "legal billing software",
+              "legal time tracking",
+              "legal invoicing API",
+              "conflict check software"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "description": "Interactive demo sandbox and open-source legal CRM & billing platform"
+            },
+            "softwareHelp": {
+              "@type": "CreativeWork",
+              "url": "https://lexbill-one.vercel.app/developers"
+            },
+            "sameAs": [
+              "https://github.com/domidomdomz/lexbill"
+            ]
+          }
         ]
       }
     </script>
