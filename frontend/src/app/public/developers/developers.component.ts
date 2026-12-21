@@ -76,11 +76,11 @@ import { PublicShellComponent } from '../shared/public-shell.component';
             against the <a routerLink="/demo" class="text-[#1E3A5F] font-semibold underline">demo sandbox</a>
             using <code>curl</code>:
           </p>
-          <pre class="rounded-2xl bg-slate-900 text-slate-100 p-5 text-xs sm:text-sm overflow-x-auto"><code>curl -c cookies.txt -X POST https://lexbill.app/api/auth/demo-login \
+          <pre class="rounded-2xl bg-slate-900 text-slate-100 p-5 text-xs sm:text-sm overflow-x-auto"><code>curl -c cookies.txt -X POST https://lexbill-one.vercel.app/api/auth/demo-login \
   -H "Content-Type: application/json" \
   -d '&#123;"role":"FirmAdmin"&#125;'
 
-curl -b cookies.txt https://lexbill.app/api/reports/dashboard</code></pre>
+curl -b cookies.txt https://lexbill-one.vercel.app/api/reports/dashboard</code></pre>
         </section>
 
         <section class="space-y-4">

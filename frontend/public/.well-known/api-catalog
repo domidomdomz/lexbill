@@ -1,22 +1,22 @@
 {
   "linkset": [
     {
-      "anchor": "https://lexbill.app/api",
+      "anchor": "https://lexbill-one.vercel.app/api",
       "service-desc": [
         {
-          "href": "https://lexbill.app/openapi.json",
+          "href": "https://lexbill-one.vercel.app/openapi.json",
           "type": "application/openapi+json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://lexbill.app/developers",
+          "href": "https://lexbill-one.vercel.app/developers",
           "type": "text/html"
         }
       ],
       "status": [
         {
-          "href": "https://lexbill.app/api/health",
+          "href": "https://lexbill-one.vercel.app/api/health",
           "type": "application/json"
         }
       ]

@@ -9,7 +9,7 @@ export interface PublicPageMeta {
   ogType?: string;
 }
 
-const SITE_ORIGIN = 'https://lexbill.app';
+const SITE_ORIGIN = 'https://lexbill-one.vercel.app';
 const SITE_NAME = 'LexBill';
 
 @Injectable({ providedIn: 'root' })

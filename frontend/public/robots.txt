@@ -3,4 +3,4 @@ Allow: /
 Disallow: /app/
 Disallow: /api/
 
-Sitemap: https://lexbill.app/sitemap.xml
+Sitemap: https://lexbill-one.vercel.app/sitemap.xml

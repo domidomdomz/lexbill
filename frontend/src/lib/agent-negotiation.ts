@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://lexbill.app';
+export const SITE_ORIGIN = 'https://lexbill-one.vercel.app';
 
 export type NegotiatedFormat = 'markdown' | 'html' | 'not-acceptable';
 

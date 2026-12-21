@@ -20,16 +20,16 @@ interface PublicPageCase {
 }
 
 const PUBLIC_PAGES: PublicPageCase[] = [
-  { name: 'Home (/)', component: HomeComponent, expectedCanonical: 'https://lexbill.app/' },
-  { name: 'Features (/features)', component: FeaturesComponent, expectedCanonical: 'https://lexbill.app/features' },
-  { name: 'Demo (/demo)', component: DemoComponent, expectedCanonical: 'https://lexbill.app/demo' },
+  { name: 'Home (/)', component: HomeComponent, expectedCanonical: 'https://lexbill-one.vercel.app/' },
+  { name: 'Features (/features)', component: FeaturesComponent, expectedCanonical: 'https://lexbill-one.vercel.app/features' },
+  { name: 'Demo (/demo)', component: DemoComponent, expectedCanonical: 'https://lexbill-one.vercel.app/demo' },
   {
     name: 'Developers (/developers)',
     component: DevelopersComponent,
-    expectedCanonical: 'https://lexbill.app/developers',
+    expectedCanonical: 'https://lexbill-one.vercel.app/developers',
   },
-  { name: 'About (/about)', component: AboutComponent, expectedCanonical: 'https://lexbill.app/about' },
-  { name: 'Privacy (/privacy)', component: PrivacyComponent, expectedCanonical: 'https://lexbill.app/privacy' },
+  { name: 'About (/about)', component: AboutComponent, expectedCanonical: 'https://lexbill-one.vercel.app/about' },
+  { name: 'Privacy (/privacy)', component: PrivacyComponent, expectedCanonical: 'https://lexbill-one.vercel.app/privacy' },
 ];
 
 describe('Public prerendered showcase pages', () => {

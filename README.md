@@ -132,6 +132,6 @@ LexBill is designed to run on **$0 free-tier platforms**:
 
 5. **Frontend (Vercel)**
    - Connect the repository with Root Directory set to `frontend`.
-   - Update `frontend/vercel.json` `/api/:path*` destination to your deployed backend URL (and if deploying on a custom or `*.vercel.app` domain other than `https://lexbill.app`, update `SITE_ORIGIN` and `frontend/public/{llms.txt,sitemap.xml,robots.txt,.well-known/api-catalog}` to match).
+   - Update `frontend/vercel.json` `/api/:path*` destination to your deployed backend URL (if your frontend URL changes, update `SITE_ORIGIN` in `frontend/src/lib/agent-negotiation.ts` and `frontend/src/app/public/shared/public-meta.service.ts`, plus the URLs in `frontend/public/{llms.txt,sitemap.xml,robots.txt,.well-known/api-catalog}` and `public-pages.spec.ts`).
    - Optionally add `<meta name="sentry-dsn" content="https://..." />` in `frontend/src/index.html` to enable frontend Sentry error reporting.
    - Free-tier cold starts are handled gracefully by `coldStartInterceptor`, which shows a non-intrusive waking-up banner whenever `/api/*` requests take longer than 2.5 seconds.
