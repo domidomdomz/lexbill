@@ -4,19 +4,20 @@ overview: Implement manual Payments & multi-invoice allocations with IPaymentPro
 todos:
   - id: phase5-payments-allocations
     content: "Task 5.1: Implement Features/Payments (Payment with xmin, PaymentAllocation, reversal, IPaymentProvider seam, 409 over-allocation & void-block tests)"
-    status: pending
+    status: completed
   - id: phase5-reports-dashboard
     content: "Task 5.2: Implement Features/Reports (Dashboard KPIs, WIP, A/R Aging buckets, Billed vs. Collected, Lead Funnel; Attorney scoped to own matters)"
-    status: pending
+    status: completed
   - id: phase5-audit-log
     content: "Task 5.3: Implement IAuditWriter and Features/Audit (wired into Invoice, Payment, Matter, TimeEntry, FirmSettings, ConflictCheck + AdminOnly UI)"
-    status: pending
+    status: completed
   - id: phase5-demo-sandbox
     content: "Task 5.4: Implement idempotent Demo Firm seeder (Vanguard & Reyes Law LLP), POST /api/auth/demo-login, POST /api/demo/reset, and GET /api/public/demo-summary"
-    status: pending
+    status: completed
   - id: phase5-arch-tests-openapi
     content: "Task 5.5: Enforce NetArchTest vertical-slice boundaries in LexBill.ArchTests and wire OpenAPI 3.1 export -> openapi-typescript client generation"
-    status: pending
+    status: completed
+isProject: false
 ---
 
 # Phase 5: Payments, Reports, Audit Log & Demo Sandbox

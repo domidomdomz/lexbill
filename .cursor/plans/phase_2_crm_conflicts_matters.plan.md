@@ -4,19 +4,20 @@ overview: Build the Contacts, Leads pipeline, pg_trgm Conflict Check, and Matter
 todos:
   - id: phase2-contacts-slice
     content: "Task 2.1: Implement Features/Contacts (Person/Organization CRUD, ILike search, pagination, cross-tenant 404 tests)"
-    status: pending
+    status: completed
   - id: phase2-leads-slice
     content: "Task 2.2: Implement Features/Leads (Lead + ActivityNote CRUD, stage transitions across firm LeadStages, integration & cross-tenant tests)"
-    status: pending
+    status: completed
   - id: phase2-conflict-check
     content: "Task 2.3: Implement Features/Conflicts (GET /api/conflicts/search using ILike + pg_trgm similarity across Contacts and MatterParties + audit hook)"
-    status: pending
+    status: completed
   - id: phase2-matters-slice
     content: "Task 2.4: Implement Features/Matters (Matter with sequential MAT-xxxx numbering, MatterParty, POST /api/leads/{id}/convert, cross-tenant tests)"
-    status: pending
+    status: completed
   - id: phase2-crm-matters-ui
     content: "Task 2.5: Build mobile-first Angular Contacts, Leads (stage-menu board), Conflict Check, and Matter detail tabs UI"
-    status: pending
+    status: completed
+isProject: false
 ---
 
 # Phase 2: CRM, Conflict Check & Matters

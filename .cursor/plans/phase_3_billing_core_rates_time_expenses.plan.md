@@ -4,19 +4,20 @@ overview: Build the framework-free TDD Domain/Billing calculation engine, Rate C
 todos:
   - id: phase3-pure-billing-domain
     content: "Task 3.1: TDD pure Domain/Billing/ engine (Money, TimeRounding, RateResolver, InvoiceCalculator, PaymentAllocator, InvoiceStatusCalculator, AgingBuckets, InvoiceNumbering)"
-    status: pending
+    status: completed
   - id: phase3-rate-cards
     content: "Task 3.2: Implement Features/Rates (RateCard CRUD for Firm/User/Matter/Matter+User + effective rate preview endpoint + cross-tenant tests)"
-    status: pending
+    status: completed
   - id: phase3-time-entries-timer
     content: "Task 3.3: Implement Features/TimeEntries (manual entry + timer start/stop, rate & rounded-hours snapshotting, role edit rules, cross-tenant tests)"
-    status: pending
+    status: completed
   - id: phase3-expenses-storage
     content: "Task 3.4: Implement IFileStorage (LocalDisk + S3/R2), magic-byte validation (5 MB cap), Features/Attachments, and Features/Expenses with receipt upload"
-    status: pending
+    status: completed
   - id: phase3-mobile-timer-receipt-ui
     content: "Task 3.5: Build persistent mobile mini timer bar, + Log Time quick screen, Rate Cards UI, and mobile camera/gallery compressed receipt upload"
-    status: pending
+    status: completed
+isProject: false
 ---
 
 # Phase 3: Pure Billing Core, Rates, Time & Expenses

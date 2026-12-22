@@ -4,19 +4,20 @@ overview: Implement Draft/Finalize/Send/Void invoices with xmin concurrency and 
 todos:
   - id: phase4-draft-invoices
     content: "Task 4.1: Implement Draft Invoices (Invoice with xmin, InvoiceLine, InvoiceCounter; transactional unbilled WIP selection & release on draft delete)"
-    status: pending
+    status: completed
   - id: phase4-finalize-pdf-void
     content: "Task 4.2: Implement Finalize (atomic sequential numbering, firm/client snapshot, 32-byte PublicToken, QuestPDF via IFileStorage) and Void (409 if paid, releases entries)"
-    status: pending
+    status: completed
   - id: phase4-email-demo-outbox
     content: "Task 4.3: Implement IEmailSender (Resend HTTP API, local Mailpit SMTP, DemoOutboxEmailSender -> DemoEmailMessages) and POST /api/invoices/{id}/send"
-    status: pending
+    status: completed
   - id: phase4-client-invoice-portal
     content: "Task 4.4: Implement Features/ClientPortal (rate-limited GET /api/public/invoices/{token} & /pdf) and branded mobile-first /i/:token Angular page (noindex)"
-    status: pending
+    status: completed
   - id: phase4-invoicing-outbox-ui
     content: "Task 4.5: Build Angular Invoices list, draft WIP builder, preview/finalize/send/void UI, and Demo Outbox drawer/page"
-    status: pending
+    status: completed
+isProject: false
 ---
 
 # Phase 4: Invoicing, PDF, Email/Outbox & Client Invoice View

@@ -4,19 +4,20 @@ overview: Build prerendered public showcase & developer portal pages, Vercel mid
 todos:
   - id: phase6-public-prerender-pages
     content: "Task 6.1: Build statically prerendered public showcase & developer portal (/, /features, /demo, /developers, /about, /privacy) with semantic HTML, canonical URLs, and Open Graph tags"
-    status: pending
+    status: completed
   - id: phase6-agentic-edge-discovery
     content: "Task 6.2: Add frontend/middleware.ts (Accept: text/markdown, Vary: Accept, 406, real HTTP 404s), llms.txt, /.well-known/api-catalog, robots.txt, sitemap.xml, and negotiation tests"
-    status: pending
+    status: completed
   - id: phase6-playwright-e2e
     content: "Task 6.3: Add Playwright E2E covering full legal billing journey at 390px mobile and 1280px desktop viewports"
-    status: pending
+    status: completed
   - id: phase6-ci-docker-sentry
     content: "Task 6.4: Add .github/workflows/ci.yml, multi-stage backend/Dockerfile, Sentry wiring, and cold-start UX banner"
-    status: pending
+    status: completed
   - id: phase6-free-tier-deploy-qa
     content: "Task 6.5: Deploy Neon + Cloudflare R2 + Resend + Koyeb (.NET) + Vercel (Angular), scan on is-agentic.com, and complete docs/QA-CHECKLIST.md on a physical phone"
-    status: pending
+    status: in_progress
+isProject: false
 ---
 
 # Phase 6: Public Showcase, `is-agentic.com`, E2E & Free-Tier Deployment
